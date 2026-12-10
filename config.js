@@ -19,7 +19,7 @@ window.HOUSE_CONFIG = {
     {
       level: "1F",
       rooms: [
-        { type: "study", title: "Thư Phòng 书房", desc: "Học tiếng Trung — mỗi lần ghé thăm là một chữ mới.", url: "#" }
+        { type: "study", title: "Thư Phòng 书房", desc: "Học tiếng Trung — mỗi lần ghé thăm là một chữ mới.", url: "/hsk" }
       ]
     },
     {

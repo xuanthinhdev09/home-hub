@@ -1,0 +1,58 @@
+<!doctype html>
+<html lang="vi">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Nhà của Tôi</title>
+  <meta name="description" content="Ngôi nhà nhiều phòng — mỗi phòng là một dự án.">
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🏠</text></svg>">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@400;600;800&family=Ma+Shan+Zheng&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div id="sky" aria-hidden="true">
+    <div class="stars"></div>
+    <div class="sun"></div>
+    <div class="moon"></div>
+    <div class="clouds">
+      <div class="cloud" style="top:8vh;animation-duration:95s;animation-delay:-20s"></div>
+      <div class="cloud" style="top:18vh;animation-duration:130s;animation-delay:-80s;scale:.7"></div>
+      <div class="cloud" style="top:28vh;animation-duration:110s;animation-delay:-50s;scale:.85"></div>
+      <div class="cloud" style="top:12vh;animation-duration:150s;animation-delay:-120s;scale:1.2"></div>
+    </div>
+    <div class="birds">
+      <svg class="bird" viewBox="0 0 40 20" style="top:14vh;animation-delay:-4s"><path d="M2 10 Q10 2 20 10 Q30 2 38 10" /></svg>
+      <svg class="bird" viewBox="0 0 40 20" style="top:17vh;animation-delay:-5s;scale:.7"><path d="M2 10 Q10 2 20 10 Q30 2 38 10" /></svg>
+    </div>
+  </div>
+
+  <main id="world">
+    <header class="hud">
+      <h1 id="owner"></h1>
+      <p id="tagline"></p>
+    </header>
+    <div id="scene">
+      <div id="house"></div>
+    </div>
+  </main>
+
+  <button id="toggleTime" title="Đổi ngày / đêm" aria-label="Đổi ngày đêm">🌙</button>
+
+  <aside id="bubble">
+    <div class="avatar" id="avatar"></div>
+    <div>
+      <div class="who">Hermes <span>quản gia</span></div>
+      <p id="bubbleText"></p>
+    </div>
+  </aside>
+
+  <div id="toast" role="status"></div>
+  <div id="fade"></div>
+
+  <script src="config.js"></script>
+  <script src="art.js"></script>
+  <script src="main.js"></script>
+</body>
+</html>

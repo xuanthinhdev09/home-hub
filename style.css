@@ -1,0 +1,202 @@
+:root {
+  --W: clamp(460px, min(62vw, calc((100vh - 150px) / 1.5)), 820px);
+  --wall: calc(var(--W) * .016);
+}
+* { box-sizing: border-box; margin: 0; padding: 0; }
+html, body { min-height: 100%; }
+body { font-family: 'Baloo 2', system-ui, sans-serif; color: #fff; overflow-x: hidden; background: #5bb5f0; }
+
+/* ---------- Bầu trời ---------- */
+#sky { position: fixed; inset: 0; z-index: 0; background: linear-gradient(#5bb5f0 0%, #a6dcf7 55%, #fde7c4 100%); transition: background 1.5s; overflow: hidden; }
+body.night #sky { background: linear-gradient(#060b1f 0%, #14204a 55%, #3b2f63 100%); }
+.stars { position: absolute; inset: 0; opacity: 0; transition: opacity 1.5s; }
+body.night .stars { opacity: 1; }
+.star { position: absolute; background: #fff; border-radius: 50%; animation: twinkle 3s ease-in-out infinite; }
+@keyframes twinkle { 0%, 100% { opacity: .2 } 50% { opacity: 1 } }
+.shooting { position: absolute; width: 120px; height: 2px; background: linear-gradient(90deg, #fff, transparent); transform: rotate(-25deg); animation: shoot 1.1s ease-out forwards; }
+@keyframes shoot { from { opacity: 1; translate: 0 0 } to { opacity: 0; translate: -340px 160px } }
+.sun { position: absolute; top: 9vh; right: 13vw; width: 90px; height: 90px; border-radius: 50%; background: radial-gradient(circle, #fff7c2 0 40%, #ffd65a 62%, #ffb30000 72%); box-shadow: 0 0 90px 30px #ffe08a88; transition: transform 1.5s, opacity 1.5s; }
+body.night .sun { transform: translateY(60vh); opacity: 0; }
+.moon { position: absolute; top: 10vh; right: 15vw; width: 70px; height: 70px; border-radius: 50%; box-shadow: -16px 10px 0 0 #fdf3c4; filter: drop-shadow(0 0 18px #fdf3c4aa); transform: translateY(-40vh); opacity: 0; transition: transform 1.5s, opacity 1.5s; }
+body.night .moon { transform: none; opacity: 1; }
+.clouds { position: absolute; inset: 0; }
+.cloud { position: absolute; left: 0; width: 120px; height: 40px; background: #fff; border-radius: 40px; opacity: .9; animation: drift linear infinite; transition: opacity 1.5s; }
+.cloud::before, .cloud::after { content: ''; position: absolute; background: #fff; border-radius: 50%; }
+.cloud::before { width: 55px; height: 55px; top: -28px; left: 18px; }
+.cloud::after { width: 40px; height: 40px; top: -18px; left: 62px; }
+@keyframes drift { from { transform: translateX(-200px) } to { transform: translateX(calc(100vw + 200px)) } }
+body.night .cloud { opacity: .1; }
+.bird { position: absolute; left: 0; width: 26px; fill: none; stroke: #334155; stroke-width: 2.5; stroke-linecap: round; animation: fly 26s linear infinite; transition: opacity 1s; }
+.bird path { animation: flapBird .5s ease-in-out infinite alternate; transform-origin: center; }
+@keyframes fly { from { transform: translate(-60px, 0) } 50% { transform: translate(50vw, -30px) } to { transform: translate(calc(100vw + 60px), 10px) } }
+@keyframes flapBird { to { transform: scaleY(-.6) } }
+body.night .bird { opacity: 0; }
+
+/* ---------- Bố cục ---------- */
+#world { position: relative; z-index: 1; min-height: 100vh; overflow: hidden; display: flex; flex-direction: column; align-items: center; padding: 120px 0 70px; }
+.hud { position: absolute; top: 18px; left: 26px; z-index: 5; color: #0f2a4a; transition: color 1.5s; max-width: 46vw; }
+body.night .hud { color: #f1f5f9; }
+.hud h1 { font-size: 36px; font-weight: 800; line-height: 1; text-shadow: 0 2px 0 #ffffff66; }
+body.night .hud h1 { text-shadow: 0 0 18px #93c5fd88; }
+.hud p { font-size: 15px; opacity: .85; margin-top: 4px; }
+#scene { position: relative; transition: transform 1s cubic-bezier(.7, 0, .2, 1); }
+#house { position: relative; width: var(--W); }
+.above { position: relative; }
+.hills { position: absolute; bottom: 0; left: 50%; width: 400vw; height: calc(var(--W) * .3); transform: translateX(-50%); z-index: 0; pointer-events: none; }
+.hills svg { width: 100%; height: 100%; display: block; }
+.hill-back { fill: #86c98f; transition: fill 1.5s; } .hill-front { fill: #62b372; transition: fill 1.5s; }
+body.night .hill-back { fill: #1d3b46; } body.night .hill-front { fill: #17303a; }
+.yard { position: absolute; bottom: 0; right: 100%; margin-right: calc(var(--W) * .02); width: calc(var(--W) * .34); z-index: 1; line-height: 0; }
+.crane { position: absolute; bottom: 0; left: calc(100% - var(--W) * .17); width: calc(var(--W) * .42); z-index: 1; line-height: 0; }
+.yard svg, .crane svg { width: 100%; height: auto; display: block; }
+.roof { position: relative; z-index: 2; width: calc(var(--W) * 640 / 600); margin-left: calc(var(--W) * -20 / 600); line-height: 0; margin-bottom: -2px; }
+.roof svg { width: 100%; height: auto; display: block; }
+.walls { position: relative; z-index: 2; border: var(--wall) solid #e9dcc0; border-top: none; border-bottom: none; background: #e9dcc0; box-shadow: 0 10px 30px #0003; }
+.walls.underground { border-color: #4b5563; background: #4b5563; border-bottom: var(--wall) solid #374151; border-top: var(--wall) solid #374151; }
+.floor { display: flex; height: calc(var(--W) * .3667); }
+.floor + .floor { border-top: var(--wall) solid #cbb894; }
+
+/* Đất & cỏ */
+.below { position: relative; }
+.below::before { content: ''; position: absolute; top: 0; left: -150vw; right: -150vw; bottom: -100vh; z-index: 0;
+  background-color: #5b3a24;
+  background-image: radial-gradient(#00000026 2px, transparent 3px), radial-gradient(#ffffff12 1.5px, transparent 2.5px), linear-gradient(#6b4429, #3b2416 60%);
+  background-size: 38px 38px, 23px 23px, 100% 100%; transition: filter 1.5s; }
+body.night .below::before, body.night .grass { filter: brightness(.55); }
+.grass { position: absolute; top: -6px; left: -150vw; right: -150vw; height: 14px; z-index: 1; background: linear-gradient(#4ade80, #16a34a); }
+.grass::before { content: ''; position: absolute; left: 0; right: 0; top: -7px; height: 8px; background: radial-gradient(circle at 50% 100%, #22c55e 5px, transparent 6px) 0 0 / 13px 8px repeat-x; }
+.fiber { position: absolute; top: calc(var(--W) * .25); height: 3px; width: 60vw; z-index: 1; background: #0e4a63 linear-gradient(90deg, transparent, #38bdf8 50%, transparent) 0 0 / 160px 100% repeat-x; animation: pulse 2.2s linear infinite; box-shadow: 0 0 6px #0ea5e955; }
+.fiber.l { right: 100%; animation-direction: reverse; } .fiber.r { left: 100%; }
+@keyframes pulse { to { background-position: 160px 0 } }
+.rock { position: absolute; z-index: 1; background: #4a2f1d; border-radius: 50% 40% 55% 45%; box-shadow: inset -4px -4px 0 #0002; }
+
+/* ---------- Phòng ---------- */
+.room { position: relative; flex: 1; overflow: hidden; display: block; cursor: pointer; color: inherit; text-decoration: none; outline: none; }
+.room + .room { border-left: var(--wall) solid #e9dcc0; }
+.room svg.art { position: absolute; inset: 0; width: 100%; height: 100%; display: block; transition: transform .6s ease; }
+.room:hover svg.art, .room:focus-visible svg.art { transform: scale(1.035); }
+.room::after { content: ''; position: absolute; inset: 0; background: rgba(10, 14, 40, 0); transition: background .5s; pointer-events: none; z-index: 2; }
+body.night .room::after { background: rgba(10, 14, 40, .38); }
+body.night .room:hover::after, body.night .room:focus-visible::after { background: transparent; }
+.room::before { content: ''; position: absolute; inset: 0; z-index: 3; box-shadow: inset 0 0 0 3px #ffd36e, inset 0 0 50px #ffcf5a66; opacity: 0; transition: opacity .3s; pointer-events: none; }
+.room:hover::before, .room:focus-visible::before { opacity: 1; }
+.plaque { position: absolute; top: 8px; left: 8px; z-index: 4; max-width: 64%; padding: 5px 10px 4px; border-radius: 10px; background: rgba(15, 18, 30, .66); backdrop-filter: blur(6px); font-size: 14px; line-height: 1.25; pointer-events: none; }
+.plaque .lvl { display: inline-block; font-size: 10px; font-weight: 800; background: #ffd36e; color: #3b2a00; border-radius: 5px; padding: 0 5px; margin-right: 6px; vertical-align: 1px; }
+.plaque p { max-height: 0; opacity: 0; overflow: hidden; font-size: 12.5px; color: #e5e7eb; transition: all .35s; }
+.room:hover .plaque p, .room:focus-visible .plaque p { max-height: 70px; opacity: 1; margin-top: 3px; }
+.progress { height: 6px; background: #ffffff22; border-radius: 3px; margin-top: 5px; overflow: hidden; }
+.progress i { display: block; height: 100%; background: repeating-linear-gradient(45deg, #facc15 0 6px, #1f2937 6px 12px); background-size: 17px 17px; animation: stripes 1s linear infinite; }
+@keyframes stripes { to { background-position: 17px 0 } }
+.cta { position: absolute; right: 10px; bottom: 8px; z-index: 4; font-weight: 800; font-size: 13px; background: #ffd36e; color: #3b2a00; padding: 3px 12px; border-radius: 999px; transform: translateY(12px); opacity: 0; transition: .3s; pointer-events: none; }
+.room:hover .cta, .room:focus-visible .cta { transform: none; opacity: 1; }
+.status { position: absolute; top: 10px; right: 10px; z-index: 4; font-size: 10px; font-weight: 800; letter-spacing: .08em; color: #4ade80; background: #052e16aa; padding: 2px 8px; border-radius: 999px; border: 1px solid #22c55e66; pointer-events: none; }
+.status i { display: inline-block; width: 6px; height: 6px; border-radius: 50%; background: #22c55e; margin-right: 5px; animation: led 1.2s infinite; box-shadow: 0 0 6px #22c55e; }
+.room.shake svg.art { animation: shake .45s; }
+@keyframes shake { 20%, 60% { translate: -5px 0 } 40%, 80% { translate: 5px 0 } }
+
+/* ---------- Hoạt ảnh trong SVG ---------- */
+@keyframes led { 0%, 49% { opacity: 1 } 50%, 100% { opacity: .15 } }
+@keyframes sway { 0%, 100% { transform: rotate(-4deg) } 50% { transform: rotate(4deg) } }
+.led, .blink, .flash { animation: led 1.4s infinite; }
+.beacon { animation: led 1.4s infinite; }
+body.night .beacon { filter: drop-shadow(0 0 5px #ef4444); }
+.log-line, .log-head { font: 7.4px ui-monospace, Consolas, monospace; fill: #4ade80; }
+.log-head { fill: #38bdf8; }
+.ceil-light { animation: flicker 6s infinite; }
+@keyframes flicker { 0%, 92%, 96%, 100% { opacity: 1 } 94% { opacity: .4 } }
+.hermes-bob { animation: bob 3s ease-in-out infinite; }
+@keyframes bob { 50% { transform: translateY(-3px) } }
+.wing-l, .wing-r { transform-box: fill-box; animation: flapL .45s ease-in-out infinite alternate; }
+.wing-l { transform-origin: 100% 100%; } .wing-r { transform-origin: 0 100%; animation-name: flapR; }
+@keyframes flapL { to { transform: rotate(18deg) } } @keyframes flapR { to { transform: rotate(-18deg) } }
+.arm-wave { transform-box: fill-box; transform-origin: 0 0; transition: transform .3s; }
+.room:hover .arm-wave { animation: wave .45s ease-in-out infinite alternate; }
+@keyframes wave { from { transform: rotate(-120deg) } to { transform: rotate(-160deg) } }
+.eye { transform-box: fill-box; transform-origin: center; animation: blinkEye 4.5s infinite; }
+@keyframes blinkEye { 0%, 93%, 100% { transform: scaleY(1) } 96% { transform: scaleY(.1) } }
+.drone { animation: dronefly 10s ease-in-out infinite; }
+@keyframes dronefly { 0%, 100% { transform: translate(0, 0) } 25% { transform: translate(160px, 4px) } 50% { transform: translate(320px, 0) } 75% { transform: translate(160px, -3px) } }
+.prop { transform-box: fill-box; transform-origin: center; animation: prop .12s linear infinite alternate; }
+@keyframes prop { to { transform: scaleX(.2) } }
+.steam { opacity: 0; animation: steam 3s ease-out infinite; }
+@keyframes steam { 0% { opacity: 0; transform: translateY(0) } 30% { opacity: .7 } 100% { opacity: 0; transform: translateY(-22px) } }
+.lantern { transform-box: fill-box; transform-origin: 50% 0; animation: sway 4s ease-in-out infinite; }
+.lantern-glow { opacity: .35; transition: opacity .5s; }
+.room:hover .lantern-glow, body.night .lantern-glow { opacity: .95; }
+.hanzi { font-family: 'Ma Shan Zheng', 'KaiTi', 'STKaiti', 'Kaiti SC', serif; font-size: 60px; fill: transparent; stroke: #1a1a1a; stroke-width: 1.2; stroke-dasharray: 600; stroke-dashoffset: 600; }
+.pinyin { font: 600 12px 'Baloo 2', sans-serif; fill: #8b4a2b; }
+.meaning { font: 10px 'Baloo 2', sans-serif; fill: #6b7280; }
+.reveal { opacity: 0; }
+.scrolltext.draw .hanzi { animation: draw 2.4s ease forwards; }
+.scrolltext.draw .reveal { animation: fadein .6s 1.9s forwards; }
+@keyframes draw { 70% { stroke-dashoffset: 0; fill: transparent } 100% { stroke-dashoffset: 0; fill: #1a1a1a } }
+@keyframes fadein { to { opacity: 1 } }
+.win-sky { fill: #bfe6ff; transition: fill 1.5s; } body.night .win-sky { fill: #1e2a5a; }
+.win-mtn { fill: #7aa7c7; transition: fill 1.5s; } body.night .win-mtn { fill: #2b3a6b; }
+.win-moon { opacity: 0; transition: opacity 1.5s; } body.night .win-moon { opacity: 1; }
+.cat-tail { transform-box: fill-box; transform-origin: 0 100%; animation: tail 3s ease-in-out infinite; }
+@keyframes tail { 50% { transform: rotate(14deg) } }
+.zzz { font: 700 10px sans-serif; fill: #8b4a2b; opacity: 0; animation: zzz 3s ease-out infinite; }
+@keyframes zzz { 0% { opacity: 0; transform: translate(0, 0) } 30% { opacity: .8 } 100% { opacity: 0; transform: translate(-8px, -16px) } }
+.sign-t { font: 800 7.5px 'Baloo 2', sans-serif; fill: #1f2937; }
+.crate-t { font: 800 10px 'Baloo 2', sans-serif; fill: #7c4a1a; }
+.walker { animation: walk var(--t, 9s) ease-in-out infinite; }
+@keyframes walk { 0%, 5% { transform: translateX(0) } 45%, 55% { transform: translateX(var(--dist)) } 95%, 100% { transform: translateX(0) } }
+.flipper { transform-box: fill-box; transform-origin: center; animation: flip var(--t, 9s) linear infinite; }
+@keyframes flip { 0%, 49.9% { transform: scaleX(1) } 50%, 100% { transform: scaleX(-1) } }
+.walker .leg-a { animation: step .3s infinite alternate; } .walker .leg-b { animation: step .3s infinite alternate-reverse; }
+@keyframes step { to { transform: translateY(-2.5px) } }
+.hammer-arm { transform-box: fill-box; transform-origin: 0 100%; animation: hammer .6s ease-in infinite; }
+@keyframes hammer { 0% { transform: rotate(-50deg) } 60% { transform: rotate(15deg) } 70% { transform: rotate(10deg) } 100% { transform: rotate(-50deg) } }
+.spark { transform-box: fill-box; transform-origin: center; opacity: 0; animation: spark .6s infinite; }
+@keyframes spark { 0%, 58% { opacity: 0; transform: translate(0, 0) } 62% { opacity: 1; transform: translate(0, 0) scale(1) } 100% { opacity: 0; transform: translate(var(--sx), var(--sy)) scale(.3) } }
+.swing { transform-box: fill-box; transform-origin: 50% 0; animation: sway 3s ease-in-out infinite; }
+.trolley { animation: trolley 14s ease-in-out infinite; }
+@keyframes trolley { 0%, 10% { transform: translateX(0) } 45%, 60% { transform: translateX(150px) } 95%, 100% { transform: translateX(0) } }
+.hook { transform-box: fill-box; transform-origin: 50% 0; animation: sway 4s ease-in-out infinite; }
+.cab-window { fill: #93c5fd; } body.night .cab-window { fill: #fde68a; }
+.puff { transform-box: fill-box; transform-origin: center; opacity: 0; animation: puff 4s ease-out infinite; }
+@keyframes puff { 0% { opacity: 0; transform: translate(0, 0) scale(.6) } 20% { opacity: .75 } 100% { opacity: 0; transform: translate(-18px, -55px) scale(2.4) } }
+.flag { transform-box: fill-box; transform-origin: 0 50%; animation: flag 1.1s ease-in-out infinite alternate; }
+@keyframes flag { to { transform: skewY(7deg) scaleX(.9) } }
+.attic-light { fill: #7b8794; transition: fill 1.5s; } body.night .attic-light { fill: #fde68a; }
+.foliage { transform-box: fill-box; transform-origin: 50% 100%; animation: sway 7s ease-in-out infinite; }
+.lamp-glow { opacity: 0; transition: opacity 1.5s; } body.night .lamp-glow { opacity: 1; }
+.lamp-bulb { fill: #9ca3af; } body.night .lamp-bulb { fill: #fef3c7; }
+
+/* Tiệc của robot (easter egg) */
+body.party .bot, .room.cheer .bot { transform-box: fill-box; transform-origin: 50% 100%; animation: dance .35s ease-in-out infinite alternate; }
+@keyframes dance { from { transform: translateY(0) rotate(-10deg) } to { transform: translateY(-8px) rotate(10deg) } }
+body.party .hermes-bob { animation: hjump .4s ease-in-out infinite alternate; }
+@keyframes hjump { to { transform: translateY(-14px) } }
+body.party .lantern { animation-duration: .6s; }
+body.party .led { animation-duration: .2s !important; }
+.confetti { position: fixed; top: -14px; width: 8px; height: 14px; z-index: 60; pointer-events: none; animation: fall linear forwards; }
+@keyframes fall { to { transform: translateY(110vh) rotate(900deg) } }
+
+/* ---------- UI nổi ---------- */
+#toggleTime { position: fixed; top: 16px; right: 18px; z-index: 20; width: 46px; height: 46px; border-radius: 50%; border: 1px solid #ffffff55; background: #ffffff33; backdrop-filter: blur(8px); font-size: 22px; cursor: pointer; transition: transform .3s; }
+#toggleTime:hover { transform: rotate(25deg) scale(1.08); }
+#bubble { position: fixed; left: 18px; bottom: 18px; z-index: 20; display: flex; gap: 10px; align-items: center; max-width: 360px; padding: 10px 14px 10px 10px; background: #fff; color: #1f2937; border-radius: 18px; box-shadow: 0 10px 30px #0004; cursor: pointer; animation: popin .6s cubic-bezier(.3, 1.6, .5, 1) both .4s; }
+@keyframes popin { from { transform: scale(.6) translateY(30px); opacity: 0 } }
+#bubble .avatar { flex: none; width: 52px; height: 52px; border-radius: 50%; background: radial-gradient(circle at 50% 30%, #93c5fd, #2563eb); overflow: hidden; display: grid; place-items: end center; }
+#bubble .avatar svg { width: 54px; margin-bottom: -6px; }
+#bubble .who { font-weight: 800; font-size: 14px; color: #2563eb; line-height: 1.1; }
+#bubble .who span { font-weight: 600; font-size: 11px; color: #64748b; background: #f1f5f9; border-radius: 6px; padding: 0 5px; margin-left: 4px; }
+#bubbleText { font-size: 14px; line-height: 1.35; min-height: 19px; }
+#toast { position: fixed; top: 80px; left: 50%; z-index: 40; transform: translate(-50%, -20px); opacity: 0; background: #111827ee; color: #fff; padding: 10px 18px; border-radius: 14px; font-size: 15px; box-shadow: 0 10px 30px #0005; transition: .35s; pointer-events: none; max-width: 90vw; text-align: center; }
+#toast.show { opacity: 1; transform: translate(-50%, 0); }
+#fade { position: fixed; inset: 0; z-index: 50; background: #000; opacity: 0; pointer-events: none; transition: opacity .45s; }
+#fade.on { opacity: 1; }
+
+@media (max-width: 760px) {
+  :root { --W: 94vw; }
+  .yard, .crane { display: none; }
+  .hud { max-width: 90vw; left: 16px; } .hud h1 { font-size: 28px; } .hud p { font-size: 13px; }
+  #world { padding-top: 110px; }
+  .plaque { font-size: 12px; max-width: 80%; }
+  #bubble { right: 12px; left: 12px; bottom: 12px; max-width: none; }
+}
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation-duration: 0s !important; animation-iteration-count: 1 !important; transition-duration: 0s !important; }
+}

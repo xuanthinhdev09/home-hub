@@ -182,7 +182,15 @@
         return;
       }
       $('#fade').classList.add('on');
-      setTimeout(() => { location.href = url; }, 450);
+      setTimeout(() => {
+        let dest = url;
+        try {
+          const u = new URL(url, location.href);
+          u.searchParams.set('theme', document.body.classList.contains('night') ? 'night' : 'day');
+          dest = u.toString();
+        } catch {}
+        location.href = dest;
+      }, 450);
     }, 950);
   }
   function resetZoom() { scene.style.transform = ''; $('#fade').classList.remove('on'); }

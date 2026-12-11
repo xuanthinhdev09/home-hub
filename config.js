@@ -26,7 +26,7 @@ window.HOUSE_CONFIG = {
       level: "B1",
       underground: true,
       rooms: [
-        { type: "server", title: "Phòng Máy · Hermes", desc: "Agent quản lý VPS và chỉ huy đội worker xây các dự án.", url: "#" }
+        { type: "server", title: "Phòng Máy · Hermes", desc: "Agent quản lý VPS và chỉ huy đội worker xây các dự án.", url: "hermes.html" }
       ]
     }
   ],

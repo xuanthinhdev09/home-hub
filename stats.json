@@ -1,0 +1,75 @@
+{
+  "updated_at": "2026-12-11T01:15:00+07:00",
+  "status": "online",
+  "uptime_days": 42,
+  "cpu_percent": 14,
+  "mem_percent": 38,
+  "ping_ms": 18,
+  "coffees_base": 28,
+  "rooms": [
+    {
+      "id": "home-hub",
+      "name": "Home Hub (Ngôi Nhà)",
+      "floor": "ALL",
+      "status": "online",
+      "stack": ["HTML5", "SVG Animation", "Vanilla JS", "Nginx Alpine"],
+      "note": "Trang chủ điều hướng, ~60 KB tĩnh, 0 MB RAM thêm."
+    },
+    {
+      "id": "study",
+      "name": "Thư Phòng 书房",
+      "floor": "1F",
+      "status": "online",
+      "url": "/hsk",
+      "stack": ["React 18", "TypeScript", "Tailwind CSS", "TTS Audio", "SM-2 SRS"],
+      "note": "App học tiếng Trung HSK phong cách Thư Phòng giấy xuyến & đèn lồng."
+    },
+    {
+      "id": "hermes",
+      "name": "Phòng Máy · Hermes",
+      "floor": "B1",
+      "status": "online",
+      "stack": ["Hermes Agent", "VPS Manager", "Worker Orchestrator"],
+      "note": "Trạm điều phối VPS và chỉ huy đội robot worker xây dự án mới."
+    },
+    {
+      "id": "room-3",
+      "name": "Phòng #3 (Đang thi công)",
+      "floor": "2F",
+      "status": "building",
+      "stack": ["Đang thiết kế kiến trúc"],
+      "note": "Dự án tiếp theo đang được đội worker của Hermes dựng khung."
+    }
+  ],
+  "workers": [
+    {
+      "id": "worker-1",
+      "role": "Thợ xây chính",
+      "color": "#f59e0b",
+      "task": "Thi công khung sườn Phòng #3",
+      "progress": 35,
+      "state": "active"
+    },
+    {
+      "id": "worker-2",
+      "role": "Kỹ sư Triển khai",
+      "color": "#34d399",
+      "task": "Đã deploy bản nâng cấp Thư Phòng & Home Hub",
+      "progress": 100,
+      "state": "done"
+    },
+    {
+      "id": "worker-3",
+      "role": "Tuần tra VPS",
+      "color": "#60a5fa",
+      "task": "Giám sát uptime, backup snapshot & SSL",
+      "progress": 82,
+      "state": "active"
+    }
+  ],
+  "changelog": [
+    { "date": "11/12", "tag": "B1", "text": "Mở cửa khu tham quan Phòng Máy · Hermes (Kính quan sát & Hòm thư có cánh)." },
+    { "date": "10/12", "tag": "1F", "text": "Nâng cấp Thư Phòng (/hsk): tủ thẻ gỗ, thân trúc, mèo ngủ, cuộn thư pháp." },
+    { "date": "10/12", "tag": "ALL", "text": "Khởi công Home Hub lên VPS bằng Docker & Nginx." }
+  ]
+}

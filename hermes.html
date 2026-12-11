@@ -1,0 +1,218 @@
+<!doctype html>
+<html lang="vi">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Phòng Máy · Hermes (B1)</title>
+  <meta name="description" content="Khu quan sát Phòng Máy B1 — nơi Hermes giám sát VPS và chỉ huy đội worker xây dựng ngôi nhà.">
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>⚡</text></svg>">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@400;600;800&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="hermes.css">
+</head>
+<body>
+  <div class="bg-grid" aria-hidden="true"></div>
+  <div class="fiber-bar" aria-hidden="true"></div>
+
+  <!-- Top Navigation -->
+  <header class="topbar">
+    <div class="topbar-inner">
+      <div class="topbar-left">
+        <a href="index.html" class="btn-home" title="Quay lại Ngôi Nhà">
+          <span aria-hidden="true">🏠</span>
+          <span>Về Ngôi Nhà</span>
+        </a>
+        <div class="brand">
+          <div class="avatar-ring" id="hermesAvatar"></div>
+          <div>
+            <h1>Phòng Máy · Hermes <span class="floor-tag">B1</span></h1>
+            <p class="subtitle">Kính quan sát hậu trường · Chỉ đọc &amp; an toàn cho khách</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="topbar-right">
+        <span class="live-pill" id="livePill"><i></i>ONLINE</span>
+        <button type="button" class="btn-coffee" id="btnCoffee" title="Tiếp sức cho đội robot worker">
+          ☕ Tiếp sức <strong id="coffeeCount">28</strong>
+        </button>
+        <button type="button" class="btn-admin" id="btnAdmin" title="Cửa kỹ thuật dành riêng cho Chủ nhà">
+          🔑 Chủ nhà
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main class="container">
+    <!-- Row 1: Observation Deck (Interactive Server Room + Live Heartbeat) -->
+    <section class="deck-grid">
+      <!-- Interactive Server Rack Stage -->
+      <div class="panel stage-panel">
+        <div class="panel-head">
+          <h2>⚡ Trạm điều phối VPS</h2>
+          <span class="hint">Bấm vào tủ server để xem bản thiết kế từng phòng</span>
+        </div>
+
+        <div class="stage-canvas" id="stageCanvas">
+          <!-- Interactive Server Racks -->
+          <div class="rack-row" id="rackRow"></div>
+          <!-- Hermes Standing Guard -->
+          <div class="hermes-guard" id="hermesGuard" title="Hermes — Quản gia &amp; Đốc công"></div>
+        </div>
+
+        <!-- Blueprint Inspector Drawer -->
+        <div class="blueprint-box" id="blueprintBox">
+          <div class="bp-head">
+            <span class="bp-floor" id="bpFloor">ALL</span>
+            <strong id="bpName">Chọn một tủ server ở trên</strong>
+            <span class="bp-status" id="bpStatus">ONLINE</span>
+          </div>
+          <p class="bp-note" id="bpNote">Mỗi tủ server đại diện cho một căn phòng đang chạy trong ngôi nhà này.</p>
+          <div class="bp-stack" id="bpStack"></div>
+        </div>
+      </div>
+
+      <!-- Live Heartbeat Metrics -->
+      <div class="panel metrics-panel">
+        <div class="panel-head">
+          <h2>📡 Nhịp tim Ngôi nhà</h2>
+          <span class="mono-meta" id="syncLabel">đang tải…</span>
+        </div>
+
+        <div class="kpi-grid">
+          <div class="kpi">
+            <span class="kpi-label">Uptime VPS</span>
+            <strong class="kpi-val cyan" id="kpiUptime">--</strong>
+            <span class="kpi-sub">ngày liên tục</span>
+          </div>
+          <div class="kpi">
+            <span class="kpi-label">Độ trễ</span>
+            <strong class="kpi-val green" id="kpiPing">--</strong>
+            <span class="kpi-sub">phản hồi</span>
+          </div>
+        </div>
+
+        <div class="gauge-list">
+          <div class="gauge">
+            <div class="gauge-head">
+              <span>CPU</span>
+              <strong id="cpuVal">--%</strong>
+            </div>
+            <div class="bar"><i id="cpuBar" class="fill-cyan"></i></div>
+          </div>
+          <div class="gauge">
+            <div class="gauge-head">
+              <span>Bộ nhớ (RAM)</span>
+              <strong id="memVal">--%</strong>
+            </div>
+            <div class="bar"><i id="memBar" class="fill-amber"></i></div>
+          </div>
+        </div>
+
+        <div class="room-status-list" id="roomStatusList"></div>
+      </div>
+    </section>
+
+    <!-- Row 2: Worker Mission Board + Read-only Hermes Terminal -->
+    <section class="mid-grid">
+      <!-- Mission Board -->
+      <div class="panel">
+        <div class="panel-head">
+          <h2>🤖 Bảng phân công đội Worker</h2>
+          <span class="hint" id="workerMood">Đang làm việc chăm chỉ</span>
+        </div>
+        <div class="worker-list" id="workerList"></div>
+      </div>
+
+      <!-- Read-only Interactive Terminal -->
+      <div class="panel terminal-panel">
+        <div class="panel-head">
+          <h2>💻 Lễ tân Hermes (Terminal chỉ đọc)</h2>
+          <span class="mono-meta">gõ <code>help</code></span>
+        </div>
+
+        <div class="faq-chips" id="faqChips">
+          <button type="button" data-cmd="whoami">Hermes là ai?</button>
+          <button type="button" data-cmd="ls">Các phòng hiện có?</button>
+          <button type="button" data-cmd="status">Trạng thái VPS?</button>
+          <button type="button" data-cmd="workers">Đội thợ đang làm gì?</button>
+          <button type="button" data-cmd="coffee">Mời cà phê ☕</button>
+        </div>
+
+        <div class="term-out" id="termOut" aria-live="polite"></div>
+
+        <form class="term-form" id="termForm" autocomplete="off">
+          <span class="prompt">guest@hermes:~$</span>
+          <input type="text" id="termInput" placeholder="Gõ lệnh (help, ls, status, workers, coffee, clear)…" aria-label="Lệnh terminal">
+          <button type="submit">Chạy</button>
+        </form>
+      </div>
+    </section>
+
+    <!-- Row 3: Winged Mailbox (Suggestions) + Build Changelog -->
+    <section class="bot-grid">
+      <!-- Winged Mailbox -->
+      <div class="panel">
+        <div class="panel-head">
+          <h2>✉️ Hòm thư có cánh của Hermes</h2>
+          <span class="hint">Đề xuất phòng mới hoặc góp ý cho chủ nhà</span>
+        </div>
+
+        <form class="mail-form" id="mailForm">
+          <div class="mail-row">
+            <input type="text" id="mailName" maxlength="40" placeholder="Tên hoặc biệt danh của bạn (tùy chọn)">
+            <select id="mailType" aria-label="Loại thư">
+              <option value="idea">💡 Đề xuất phòng mới</option>
+              <option value="bug">🐞 Báo lỗi nhỏ</option>
+              <option value="hi">👋 Gửi lời chào</option>
+            </select>
+          </div>
+          <textarea id="mailBody" rows="3" maxlength="400" required placeholder="Bạn muốn đội worker xây thêm phòng gì tiếp theo? Hoặc nhắn gì đó cho chủ nhà…"></textarea>
+          <div class="mail-actions">
+            <span class="mail-note">Thư được lưu an toàn và chuyển tới Hermes.</span>
+            <button type="submit" class="btn-send">Gửi thư bay đi 🪽</button>
+          </div>
+        </form>
+
+        <div class="sent-list" id="sentList"></div>
+      </div>
+
+      <!-- Changelog -->
+      <div class="panel">
+        <div class="panel-head">
+          <h2>📜 Nhật ký xây nhà</h2>
+          <span class="mono-meta">changelog</span>
+        </div>
+        <ol class="timeline" id="changelogList"></ol>
+      </div>
+    </section>
+  </main>
+
+  <!-- Admin Key Modal -->
+  <div class="modal-backdrop" id="adminModal" hidden>
+    <div class="modal" role="dialog" aria-modal="true" aria-labelledby="adminTitle">
+      <div class="modal-head">
+        <h3 id="adminTitle">🔑 Cửa kỹ thuật — Dành riêng cho Chủ nhà</h3>
+        <button type="button" class="modal-close" id="closeAdmin" aria-label="Đóng">✕</button>
+      </div>
+      <p class="modal-desc">
+        Khu vực khách chỉ đọc dữ liệu công khai từ <code>stats.json</code> và hoàn toàn tách biệt với quyền quản trị VPS.
+        Để mở bảng điều khiển Hermes thật (giao task, xem log hệ thống, duyệt thư góp ý), hãy cấu hình cổng quản trị bảo vệ bằng xác thực riêng.
+      </p>
+      <div class="modal-info">
+        <div><span>Trạng thái cổng:</span> <strong>Đang khóa (Chế độ tham quan)</strong></div>
+        <div><span>Nguồn dữ liệu:</span> <code>/stats.json</code></div>
+      </div>
+      <div class="modal-foot">
+        <button type="button" class="btn-home" id="closeAdminBtn">Đã hiểu</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="toast" id="toast" role="status"></div>
+
+  <script src="art.js"></script>
+  <script src="hermes.js"></script>
+</body>
+</html>

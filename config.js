@@ -7,7 +7,7 @@
  * `lang` là ngôn ngữ mặc định; lựa chọn của khách được lưu trong localStorage.
  */
 window.HOUSE_CONFIG = {
-  lang: "vi",
+  lang: "en",
 
   i18n: {
     vi: {
@@ -53,6 +53,7 @@ window.HOUSE_CONFIG = {
         langSwitchTitle: "Đổi ngôn ngữ",
         langSwitchAria: "Đổi ngôn ngữ",
         cta: "Vào phòng →",
+        backHome: "Về nhà",
         statusOnline: "ONLINE",
         toastUnderConstruction: [
           "🚧 Khu vực đang thi công — đội robot vẫy chào bạn!",
@@ -126,6 +127,7 @@ window.HOUSE_CONFIG = {
         langSwitchTitle: "Switch language",
         langSwitchAria: "Switch language",
         cta: "Enter room →",
+        backHome: "Back home",
         statusOnline: "ONLINE",
         toastUnderConstruction: [
           "🚧 Under construction — the robot crew waves hello!",

@@ -30,16 +30,25 @@ Thứ tự nạp script bắt buộc: `config.js` → `art.js` → `main.js`.
 
 ## 2. Cấu hình (`config.js`)
 
+Mọi text đều nằm trong `i18n` theo từng ngôn ngữ (`vi` / `en`). Nút **VI/EN** ở góc trên phải đổi ngôn ngữ, lựa chọn được lưu vào `localStorage` (`homehub-lang`). Khi thêm phòng/messages phải khai báo cho **cả hai** ngôn ngữ.
+
 ```js
 window.HOUSE_CONFIG = {
-  owner: "Nhà của Tôi",           // tiêu đề trang + tiêu đề tab
-  tagline: "…",                    // dòng phụ dưới tiêu đề
-  floors: [                        // xếp từ TRÊN xuống DƯỚI
-    { level: "2F", rooms: [ { type: "construction", title, desc, progress: 35 }, … ] },
-    { level: "1F", rooms: [ { type: "study",  title, desc, url } ] },
-    { level: "B1", underground: true, rooms: [ { type: "server", title, desc, url } ] }
-  ],
-  messages: [ "…", "…" ]           // Hermes tự nói lần lượt, 8 giây một câu
+  lang: "vi",                      // ngôn ngữ mặc định
+  i18n: {
+    vi: {
+      owner: "Nhà của Tôi",        // tiêu đề trang + tiêu đề tab
+      tagline: "…",                // dòng phụ dưới tiêu đề
+      floors: [                    // xếp từ TRÊN xuống DƯỚI
+        { level: "2F", rooms: [ { type: "construction", title, desc, progress: 35 }, … ] },
+        { level: "1F", rooms: [ { type: "study",  title, desc, url } ] },
+        { level: "B1", underground: true, rooms: [ { type: "server", title, desc, url } ] }
+      ],
+      messages: [ "…", "…" ],      // Hermes tự nói lần lượt, 8 giây một câu
+      ui: { … }                    // tooltip, toast, lời thoại hover, lời chào, mẫu log {n}
+    },
+    en: { /* cùng cấu trúc, nội dung tiếng Anh */ }
+  }
 };
 ```
 
@@ -56,11 +65,9 @@ window.HOUSE_CONFIG = {
 - Mỗi tầng có thể chứa 1 hoặc nhiều phòng; chiều rộng được chia đều.
 - `underground: true`: tầng nằm dưới mặt đất. Nên chỉ có **một** tầng hầm, đặt ở **cuối** mảng.
 
-### Gắn link thật (việc cần làm ngay)
+### Gắn link thật
 
-Hiện **cả hai phòng thật đều đang để `url: "#"`**. Hãy thay bằng:
-- Phòng `server` → URL dashboard của Hermes
-- Phòng `study` → URL app học tiếng Trung
+Phòng `server` hiện trỏ `hermes.html`, phòng `study` trỏ `/hsk`. Khi thêm dự án mới, gắn `url` giống nhau cho cả hai ngôn ngữ (link không cần dịch).
 
 ---
 
@@ -97,7 +104,8 @@ Hiện **cả hai phòng thật đều đang để `url: "#"`**. Hãy thay bằn
 
 ## 5. Các tính năng hiện có
 
-- **Ngày/đêm** theo giờ máy khách (6h–18h là ngày), có nút ☀️/🌙 để đổi tay. Ban đêm: sao, sao băng, đèn đường, đèn lồng, cửa sổ sáng.
+- **Ngày/đêm** theo giờ máy khách (6h–18h là ngày), có nút ☀️/🌙 để đổi tay.
+- **Song ngữ VI/EN**: nút ở góc trên phải đổi toàn bộ text (tiêu đề, phòng, lời thoại, tooltip, log), lưu vào `localStorage`. Ban đêm: sao, sao băng, đèn đường, đèn lồng, cửa sổ sáng.
 - **Hermes nói chuyện** ở góc dưới bên trái: chào theo buổi, đọc lần lượt `messages`, nói theo phòng khách đang rê chuột, bấm vào để sang câu tiếp.
 - **Thư phòng**: chữ Hán được "viết" từng nét, đổi chữ mỗi 10 giây (danh sách `HANZI` trong `main.js`).
 - **Phòng máy**: màn hình log **giả lập** (danh sách `tpl` trong `main.js`), cập nhật mỗi 1,3 giây.

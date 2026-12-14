@@ -10,6 +10,11 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@400;600;800&family=Ma+Shan+Zheng&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="style.css">
+  <style>
+    #toggleLang { position: fixed; top: 16px; right: 74px; z-index: 20; width: 46px; height: 46px; border-radius: 50%; border: 1px solid #ffffff55; background: #ffffff33; backdrop-filter: blur(8px); font-family: 'Baloo 2', system-ui, sans-serif; font-size: 14px; font-weight: 800; color: #0f2a4a; cursor: pointer; transition: transform .3s, color 1.5s; }
+    #toggleLang:hover { transform: scale(1.08); }
+    body.night #toggleLang { color: #f1f5f9; }
+  </style>
 </head>
 <body>
   <div id="sky" aria-hidden="true">
@@ -38,6 +43,7 @@
     </div>
   </main>
 
+  <button id="toggleLang" title="Đổi ngôn ngữ" aria-label="Đổi ngôn ngữ">VI</button>
   <button id="toggleTime" title="Đổi ngày / đêm" aria-label="Đổi ngày đêm">🌙</button>
 
   <aside id="bubble">
@@ -51,7 +57,7 @@
   <div id="toast" role="status"></div>
   <div id="fade"></div>
 
-  <script src="config.js?v=2"></script>
+  <script src="config.js?v=3"></script>
   <script src="art.js"></script>
   <script src="main.js"></script>
 </body>

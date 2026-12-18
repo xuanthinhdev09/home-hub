@@ -1,0 +1,161 @@
+<!doctype html>
+<html lang=vi>
+<head>
+  <meta charset=utf-8>
+  <meta name=viewport content=width=device-width,initial-scale=1>
+  <title>Quản Lý Model AI · Hermes</title>
+  <meta name=description content=Quản lý và theo dõi các model AI NVIDIA NIM cho Hermes Agent.>
+  <link rel=icon href=data:image/svg+xml,<svg xmlns= http://www.w3.org/2000/svg viewBox=0 0 100 100><text y=.9em font-size=90>🤖</text></svg>>
+  <link rel=preconnect href=https://fonts.googleapis.com>
+  <link rel=preconnect href=https://fonts.gstatic.com crossorigin>
+  <link href=https://fonts.googleapis.com/css2?family=Baloo+2:wght@400;600;800&family=JetBrains+Mono:wght@400;600&display=swap rel=stylesheet>
+  <link rel=stylesheet href=hermes.css>
+  <style>
+    .model-card {
+      background: var(--panel);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 16px;
+      transition: transform 0.2s, box-shadow 0.2s;
+    }
+    .model-card:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 8px 24px rgba(0,0,0,0.15);
+    }
+    .model-card.primary { border-color: var(--accent-cyan); }
+    .model-card.fallback { border-color: var(--accent-green); }
+    .model-card.vision { border-color: var(--accent-purple); }
+    .model-card.coding { border-color: var(--accent-orange); }
+    .model-card.error { border-color: var(--accent-red); opacity: 0.7; }
+    .model-header { display: flex; align-items: center; gap: 12px; margin-bottom: 12px; }
+    .model-badge { font-size: 11px; font-weight: 800; padding: 2px 8px; border-radius: 999px; }
+    .badge-primary { background: var(--accent-cyan); color: #0f2a4a; }
+    .badge-fallback { background: var(--accent-green); color: #0f2a4a; }
+    .badge-vision { background: var(--accent-purple); color: #fff; }
+    .badge-coding { background: var(--accent-orange); color: #0f2a4a; }
+    .badge-reasoning { background: var(--accent-pink); color: #fff; }
+    .badge-longctx { background: var(--accent-blue); color: #fff; }
+    .status-indicator { width: 10px; height: 10px; border-radius: 50%; display: inline-block; }
+    .status-healthy { background: var(--accent-green); box-shadow: 0 0 8px var(--accent-green); }
+    .status-error { background: var(--accent-red); box-shadow: 0 0 8px var(--accent-red); }
+    .status-timeout { background: var(--accent-orange); box-shadow: 0 0 8px var(--accent-orange); }
+    .status-unknown { background: var(--muted); }
+    .metric-row { display: flex; justify-content: space-between; padding: 4px 0; font-size: 13px; }
+    .metric-label { color: var(--muted); }
+    .metric-value { font-family: JetBrains Mono, monospace; font-weight: 600; }
+    .btn { padding: 8px 16px; border-radius: 8px; font-weight: 700; font-size: 13px; cursor: pointer; transition: all 0.2s; border: none; }
+    .btn-primary { background: var(--accent-cyan); color: #0f2a4a; }
+    .btn-primary:hover { background: #06d6a0; transform: scale(1.02); }
+    .btn-secondary { background: var(--panel); color: var(--text); border: 1px solid var(--border); }
+    .btn-secondary:hover { background: var(--border); }
+    .btn-danger { background: var(--accent-red); color: #fff; }
+    .btn-danger:hover { background: #ef4444; }
+    .btn:disabled { opacity: 0.5; cursor: not-allowed; }
+    .model-actions { display: flex; gap: 8px; margin-top: 12px; flex-wrap: wrap; }
+    .fallback-item { background: var(--panel); border: 1px solid var(--border); border-radius: 8px; padding: 12px; margin-bottom: 8px; }
+    .fallback-header { display: flex; align-items: center; gap: 12px; margin-bottom: 8px; }
+    .fallback-order { background: var(--accent-cyan); color: #0f2a4a; font-weight: 800; padding: 2px 8px; border-radius: 6px; font-size: 12px; }
+    .refresh-btn { position: fixed; bottom: 24px; right: 24px; z-index: 100; }
+    .toast { position: fixed; bottom: 100px; right: 24px; z-index: 101; background: var(--panel); border: 1px solid var(--border); border-radius: 12px; padding: 16px 24px; box-shadow: 0 8px 32px rgba(0,0,0,0.3); animation: slideIn 0.3s ease; }
+    .toast.success { border-color: var(--accent-green); }
+    .toast.error { border-color: var(--accent-red); }
+    @keyframes slideIn { from { opacity: 0; transform: translateX(100px); } to { opacity: 1; transform: translateX(0); } }
+    .loading { opacity: 0.6; pointer-events: none; }
+    .current-model-badge { background: linear-gradient(135deg, var(--accent-cyan), var(--accent-blue)); color: #0f2a4a; padding: 4px 12px; border-radius: 999px; font-weight: 800; font-size: 12px; }
+    .section-title { font-size: 18px; font-weight: 800; margin-bottom: 16px; display: flex; align-items: center; gap: 12px; }
+    .section-title::after { content: "; flex: 1; height: 2px; background: linear-gradient(90deg, var(--accent-cyan), transparent); }
+    .models-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(320px, 1fr)); gap: 16px; }
+    @media (max-width: 640px) { .models-grid { grid-template-columns: 1fr; } }
+  </style>
+</head>
+<body>
+  <div class=bg-grid aria-hidden=true></div>
+  <div class=fiber-bar aria-hidden=true></div>
+
+  <header class=topbar>
+    <div class=topbar-inner>
+      <div class=topbar-left>
+        <a href=index.html class=btn-home title=Quay lại Ngôi Nhà>
+          <span aria-hidden=true>🏠</span>
+          <span>Về Ngôi Nhà</span>
+        </a>
+        <a href=hermes.html class=btn-home title=Phòng Máy style=margin-left: 8px;>
+          <span aria-hidden=true>⚡</span>
+          <span>Phòng Máy</span>
+        </a>
+        <div class=brand>
+          <div class=avatar-ring id=hermesAvatar></div>
+          <div>
+            <h1>Quản Lý Model AI <span class=floor-tag>B1</span></h1>
+            <p class=subtitle>Theo dõi & chuyển đổi model NVIDIA NIM cho Hermes Agent</p>
+          </div>
+        </div>
+      </div>
+      <div class=topbar-right>
+        <span class=live-pill id=apiStatus><i></i>Kiểm tra API...</span>
+      </div>
+    </div>
+  </header>
+
+  <main class=container>
+    <!-- Current Model Section -->
+    <section class=panel>
+      <div class=panel-head>
+        <h2 class=section-title>🎯 Model Chính Hiện Tại</h2>
+      </div>
+      <div id=currentModel class=model-card primary style=display: none;>
+        <div class=model-header>
+          <span class=model-badge badge-primary id=currentProvider>NVIDIA</span>
+          <strong id=currentModelName style=flex: 1;></strong>
+          <span class=current-model-badge>ĐANG PHỤC VỤ</span>
+        </div>
+        <div class=metric-row>
+          <span class=metric-label>Provider</span>
+          <span class=metric-value id=currentProviderVal>-</span>
+        </div>
+        <div class=metric-row>
+          <span class=metric-label>Model ID</span>
+          <span class=metric-value id=currentModelVal>-</span>
+        </div>
+        <div class=model-actions>
+          <button class=btn btn-secondary id=refreshCurrent>🔄 Làm mới</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- Fallback Chain Section -->
+    <section class=panel>
+      <div class=panel-head>
+        <h2 class=section-title>🔄 Chuỗi Dự Phòng (Fallback Chain)</h2>
+      </div>
+      <div id=fallbackChain style=display: none;>
+        <p style=color: var(--muted); margin-bottom: 12px;>Các model sẽ được thử lần lượt khi model chính gặp lỗi/timeout.</p>
+        <div id=fallbackList></div>
+        <div class=model-actions style=margin-top: 16px;>
+          <button class=btn btn-primary id=checkFallbackHealth>🏥 Kiểm tra sức khỏe tất cả</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- All Models Section -->
+    <section class=panel>
+      <div class=panel-head>
+        <h2 class=section-title>📋 Tất Cả Model Có Sẵn (12 model chat + tool-calling)</h2>
+      </div>
+      <div class=model-actions style=margin-bottom: 16px; flex-wrap: wrap;>
+        <button class=btn btn-primary id=refreshAllModels>🔄 Làm mới danh sách</button>
+        <button class=btn btn-secondary id=checkAllHealth>🏥 Probe sức khỏe tất cả</button>
+        <button class=btn btn-secondary id=fetchCatalog>📡 Lấy catalog NVIDIA</button>
+      </div>
+      <div id=modelsGrid class=models-grid></div>
+    </section>
+  </main>
+
+  <div class=toast id=toast hidden role=status></div>
+
+  <button class=btn btn-primary refresh-btn id=globalRefresh title=Làm mới tất cả>🔄</button>
+
+  <script src=art.js></script>
+  <script src=models.js></script>
+</body>
+</html>

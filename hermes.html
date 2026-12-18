@@ -114,6 +114,31 @@
       </div>
     </section>
 
+    <!-- Model Management Panel for Hermes -->
+    <section class="panel">
+      <div class="panel-head">
+        <h2>🤖 Quản lý Model AI</h2>
+        <span class="hint">NVIDIA NIM models cho Hermes Agent</span>
+      </div>
+      <div class="model-status-panel">
+        <div id="modelCurrent" style="display: block;">
+          <div class="metric-row">
+            <span class="metric-label">Model Chính</span>
+            <span class="metric-value" id="modelCurrentName">—</span>
+          </div>
+          <div class="metric-row">
+            <span class="metric-label">Provider</span>
+            <span class="metric-value" id="modelCurrentProvider">—</span>
+          </div>
+          <button class="btn btn-secondary btn-sm" id="btnRefreshModel">🔄 Làm mới</button>
+        </div>
+        <div id="modelGrid" style="display: none; margin-top: 16px;">
+          <div class="model-grid" id="modelGridContainer"></div>
+          <button class="btn btn-primary btn-sm" id="btnCheckModelHealth">🏥 Probe health</button>
+        </div>
+      </div>
+    </section>
+
     <!-- Row 2: Worker Mission Board + Read-only Hermes Terminal -->
     <section class="mid-grid">
       <!-- Mission Board -->
@@ -214,5 +239,6 @@
 
   <script src="art.js"></script>
   <script src="hermes.js"></script>
+  <script src="models.js?v=3"></script>
 </body>
 </html>

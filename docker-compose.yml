@@ -1,4 +1,4 @@
-version: '3.8'
+version: 3.8
 
 services:
   web:
@@ -6,12 +6,31 @@ services:
     container_name: home-hub
     restart: unless-stopped
     ports:
-      - "8101:80"
+      - 8101:80
     mem_limit: 64m
-    cpus: '0.25'
+    cpus: 0.25
     healthcheck:
-      test: ["CMD", "wget", "-q", "--spider", "http://localhost/"]
+      test: [CMD, wget, -q, --spider, http://localhost/]
       interval: 30s
       timeout: 5s
       retries: 3
       start_period: 10s
+
+  model-api:
+    build: ./api
+    container_name: home-hub-model-api
+    restart: unless-stopped
+    ports:
+      - 8100:8100
+    mem_limit: 256m
+    cpus: 0.5
+    environment:
+      - HERMES_HOME=/home/hermes/.hermes
+    volumes:
+      - /home/hermes/.hermes:/home/hermes/.hermes:ro
+    healthcheck:
+      test: [CMD, wget, -q, --spider, http://localhost:8100/health]
+      interval: 30s
+      timeout: 5s
+      retries: 3
+      start_period: 15s

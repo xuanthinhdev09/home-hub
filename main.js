@@ -51,7 +51,7 @@
   function nextMsg() { msgIdx = (msgIdx + 1) % L().messages.length; say(L().messages[msgIdx]); }
   function scheduleIdle() { clearInterval(idle); idle = setInterval(nextMsg, 8000); }
   scheduleIdle();
-  $('#bubble').onclick = () => { nextMsg(); scheduleIdle(); };
+
 
   /* ---------- Chữ Hán trong thư phòng ---------- */
   // [chữ, pinyin, nghĩa tiếng Việt, nghĩa tiếng Anh]
@@ -230,9 +230,16 @@
   const chat = $('#chat');
   const question = $('#question');
   const log = $('#chatLog');
-  $('#askHermes').onclick = event => {
-    event.stopPropagation();
-    chat.showModal();
+  const bubble = $('#bubble');
+  const canChat = location.protocol !== 'file:' && typeof chat.showModal === 'function';
+  if (canChat) {
+    bubble.setAttribute('aria-haspopup', 'dialog');
+    bubble.setAttribute('aria-controls', 'chat');
+  }
+  bubble.onclick = () => {
+    if (!canChat) { nextMsg(); scheduleIdle(); return; }
+    if (!chat.open) chat.showModal();
+    question.focus();
   };
   function renderReply(line, text) {
     // Keep model output as text except for explicit web links and room paths.
@@ -305,8 +312,7 @@
   function applyTexts() {
     document.documentElement.lang = lang;
     const labels = ui().chat;
-    $('#askHermes').hidden = location.protocol === 'file:' || !chat.showModal;
-    $('#askHermes').textContent = labels.open;
+    if (canChat) bubble.setAttribute('aria-label', labels.open + ' Hermes');
     $('#chatClose').setAttribute('aria-label', labels.close);
     $('#chatSend').textContent = labels.send;
     $('#chatHint').textContent = labels.hint;

@@ -22,7 +22,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@400;600;800&family=Ma+Shan+Zheng&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="style.css?v=6">
+  <link rel="stylesheet" href="style.css?v=7">
   <script type="application/ld+json">
   {
     "@context": "https://schema.org",
@@ -81,14 +81,13 @@
     <span>Model</span>
   </button>
 
-  <aside id="bubble">
-    <div class="avatar" id="avatar"></div>
-    <div>
-      <div class="who">Hermes <span>quản gia</span></div>
-      <p id="bubbleText"></p>
-    </div>
-    <button id="askHermes" aria-haspopup="dialog" hidden></button>
-  </aside>
+  <button type="button" id="bubble">
+    <span class="avatar" id="avatar" aria-hidden="true"></span>
+    <span>
+      <span class="who">Hermes <span>quản gia</span></span>
+      <span id="bubbleText"></span>
+    </span>
+  </button>
 
   <dialog id="chat" aria-labelledby="chatTitle">
     <form method="dialog"><button id="chatClose">×</button></form>
@@ -106,7 +105,7 @@
 
   <script src="config.js?v=5"></script>
   <script src="art.js"></script>
-  <script src="main.js?v=7"></script>
+  <script src="main.js?v=8"></script>
   <script src="models.js"></script>
 </body>
 </html>

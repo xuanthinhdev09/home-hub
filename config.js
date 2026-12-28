@@ -47,6 +47,12 @@ window.HOUSE_CONFIG = {
       ],
 
       ui: {
+        chat: {
+          open: "Hỏi", close: "Đóng", send: "Gửi", input: "Bạn muốn tìm phòng nào?",
+          hint: "Khi bấm Gửi, câu hỏi được chuyển tới NVIDIA NIM để Nemotron trả lời. Đừng gửi thông tin nhạy cảm.",
+          wait: "Hermes đang tìm câu trả lời…", busy: "Hermes đang bận. Bạn thử lại sau nhé.",
+          error: "Chat chưa sẵn sàng. Bạn vẫn có thể bấm vào từng phòng để khám phá."
+        },
         hermesRole: "quản gia",
         toggleTimeTitle: "Đổi ngày / đêm",
         toggleTimeAria: "Đổi ngày đêm",
@@ -121,6 +127,12 @@ window.HOUSE_CONFIG = {
       ],
 
       ui: {
+        chat: {
+          open: "Ask", close: "Close", send: "Send", input: "Which room are you looking for?",
+          hint: "Sending a question shares it with NVIDIA NIM for a Nemotron response. Please keep sensitive details private.",
+          wait: "Hermes is thinking…", busy: "Hermes is busy. Please try again later.",
+          error: "Chat is unavailable. You can still select any room to explore."
+        },
         hermesRole: "steward",
         toggleTimeTitle: "Toggle day / night",
         toggleTimeAria: "Toggle day night",

@@ -9,7 +9,7 @@ Hermes (agent quản lý VPS) xuất hiện trong trang với vai **quản gia k
 
 ## 1. Tổng quan kỹ thuật
 
-- **Trang tĩnh thuần**: HTML + CSS + JavaScript thuần. Không framework, không build, không dependency, không backend.
+- **Trang tĩnh thuần**: HTML + CSS + JavaScript thuần. Không framework, không build, không dependency phía trình duyệt. Chat tùy chọn dùng Node.js và Ollama (mục 9).
 - Mở trực tiếp `index.html` cũng chạy được (không dùng `fetch` hay ES module, nên vẫn chạy với `file://`).
 - Toàn bộ hình vẽ là SVG do JS sinh ra, không có file ảnh nào.
 - Phụ thuộc bên ngoài duy nhất: **Google Fonts** (`Baloo 2`, `Ma Shan Zheng`). Nếu không tải được font, trang tự dùng font hệ thống.
@@ -156,7 +156,7 @@ Sau khi cấu hình: `nginx -t && systemctl reload nginx` (hoặc `systemctl rel
 
 - ⚠️ **Chưa được kiểm tra trực quan bằng công cụ tự động** (chỉ đã kiểm tra cú pháp JS). Sau khi deploy, Hermes nên chụp màn hình ở 1440×900 và 390×844, rồi kiểm tra: mái khớp với tường, cần cẩu không đè lên nhà, chữ trên các phòng đọc được.
 - Lời thoại, log, tiến độ hiện đều là **dữ liệu tĩnh/giả lập**.
-- Không thu thập dữ liệu người dùng, không có cookie.
+- Chat xử lý câu hỏi trên máy chủ nội bộ, không lưu hội thoại vào cơ sở dữ liệu.
 
 ## 8. Việc tiếp theo (đề xuất, chưa làm)
 
@@ -165,5 +165,16 @@ Sau khi cấu hình: `nginx -t && systemctl reload nginx` (hoặc `systemctl rel
    { "uptime_days": 41, "cpu": 12, "mem": 38, "workers_active": 3, "last_deploy": "chinese-app", "log": ["…"] }
    ```
    **Không** đưa IP, đường dẫn nội bộ, token hay tên dịch vụ nhạy cảm vào file này, vì nó công khai.
-2. **Bấm vào Hermes để chat** (lời đáp soạn sẵn trước; nếu sau này nối API thật thì phải giới hạn số câu hỏi và tuyệt đối không cho khách ra lệnh quản trị).
+
 3. Tự động cập nhật `progress` của phòng đang xây theo tiến độ thật của đội worker.
+
+## 9. Hỏi Hermes với Nemotron
+
+Nút Hỏi/Ask trên trang chủ HTTP(S) gửi từng câu riêng tới POST `/api/chat`.
+Nginx chuyển tới `chat.cjs` trong Docker. Dịch vụ chỉ đọc danh mục phòng công khai
+từ config.js. Mỗi câu hỏi được gửi riêng tới NVIDIA NIM (Nemotron 3.5 Lightning).
+Không nhập thông tin nhạy cảm. Chỉ container chat nhận NVIDIA_API_KEY qua môi trường.
+Hạn mức 100 lần gọi/ngày theo giờ Việt Nam lưu ở volume usage, một yêu cầu đồng thời,
+6 lượt/phút/IP mà Nginx nhìn thấy, tối đa 600 ký tự/lượt. Các IP có thể dùng chung proxy.
+Dùng systemctl --user restart home-hub-chat sau khi cập nhật backend và chạy
+node --test chat.test.cjs để kiểm thử giả lập. Không công khai cổng backend.

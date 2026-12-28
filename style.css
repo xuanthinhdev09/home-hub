@@ -200,3 +200,16 @@ body.party .led { animation-duration: .2s !important; }
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { animation-duration: 0s !important; animation-iteration-count: 1 !important; transition-duration: 0s !important; }
 }
+
+#chat { margin: auto; width: min(94vw, 430px); max-height: 90dvh; border: 0; border-radius: 20px; padding: 18px; color: #173052; }
+#chat::backdrop { background: #07162b99; }
+#chat h2 { font-size: 20px; }
+#chatHint { font-size: 14px; color: #475569; }
+#chat button, #askHermes { background: #1d4ed8; color: white; font: inherit; font-weight: 700; border: none; border-radius: 12px; padding: 6px 12px; cursor: pointer; }
+#chat #chatClose { float: right; background: #eef2ff; color: #173052; }
+#chatLog { max-height: 42dvh; overflow-y: auto; margin: 14px 0; }
+#chatLog p { width: fit-content; max-width: 90%; padding: 8px 12px; margin-bottom: 8px; border-radius: 14px; background: #eff6ff; white-space: pre-wrap; overflow-wrap: anywhere; }
+#chatLog .visitor { margin-left: auto; background: #1d4ed8; color: white; }
+#chatForm { display: flex; gap: 8px; }
+#question { flex: 1; min-width: 0; padding: 10px; font-size: 16px; border: 1px solid #94a3b8; border-radius: 12px; }
+#chatSend:disabled { opacity: .6; }

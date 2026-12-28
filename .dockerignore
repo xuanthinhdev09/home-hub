@@ -1,0 +1,10 @@
+*
+!*.html
+!*.css
+!*.js
+!stats.json
+!nginx.conf
+!chat.cjs
+
+!robots.txt
+!sitemap.xml

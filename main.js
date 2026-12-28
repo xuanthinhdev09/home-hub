@@ -227,9 +227,65 @@
     bindRooms();
   }
 
+  const chat = $('#chat');
+  const question = $('#question');
+  const log = $('#chatLog');
+  $('#askHermes').onclick = event => {
+    event.stopPropagation();
+    chat.showModal();
+  };
+  function addLine(text, author) {
+    const line = document.createElement('p');
+    line.className = author;
+    line.textContent = text;
+    log.append(line);
+    if (log.children.length > 20) log.firstChild.remove();
+    log.scrollTop = log.scrollHeight;
+    return line;
+  }
+  $('#chatForm').onsubmit = async event => {
+    event.preventDefault();
+    const message = question.value.trim();
+    if (!message || question.disabled) return;
+    question.disabled = $('#chatSend').disabled = true;
+    question.value = '';
+    addLine(message, 'visitor');
+    const line = addLine(ui().chat.wait, 'reply');
+    const controller = new AbortController();
+    const timeout = setTimeout(() => controller.abort(), 100000);
+    try {
+      const response = await fetch('/api/chat', {
+        method: 'POST', signal: controller.signal, credentials: 'omit',
+        headers: {'Content-Type': 'application/json'},
+        body: JSON.stringify({message, lang})
+      });
+      if (response.status === 429) line.textContent = ui().chat.busy;
+      else {
+        const data = response.ok && await response.json();
+        if (typeof data.reply !== 'string') throw new Error();
+        line.textContent = data.reply;
+      }
+    } catch {
+      line.textContent = ui().chat.error;
+    } finally {
+      clearTimeout(timeout);
+      question.disabled = $('#chatSend').disabled = false;
+      log.scrollTop = log.scrollHeight;
+      if (chat.open) question.focus();
+    }
+  };
+
   /* ---------- Áp dụng / đổi ngôn ngữ ---------- */
   function applyTexts() {
     document.documentElement.lang = lang;
+    const labels = ui().chat;
+    $('#askHermes').hidden = location.protocol === 'file:' || !chat.showModal;
+    $('#askHermes').textContent = labels.open;
+    $('#chatClose').setAttribute('aria-label', labels.close);
+    $('#chatSend').textContent = labels.send;
+    $('#chatHint').textContent = labels.hint;
+    question.placeholder = labels.input;
+    question.setAttribute('aria-label', labels.input);
     document.title = L().owner;
     $('#owner').textContent = L().owner;
     $('#tagline').textContent = L().tagline;
@@ -260,7 +316,7 @@
   /* ---------- Easter egg: gõ "hermes" ---------- */
   let keys = '';
   addEventListener('keydown', e => {
-    if (e.key.length !== 1) return;
+    if (chat.open || e.key.length !== 1) return;
     keys = (keys + e.key.toLowerCase()).slice(-6);
     if (keys === 'hermes') party();
   });

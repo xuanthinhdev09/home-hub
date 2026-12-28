@@ -254,7 +254,7 @@
     const controller = new AbortController();
     const timeout = setTimeout(() => controller.abort(), 100000);
     try {
-      const response = await fetch('/api/chat', {
+      const response = await fetch('/concierge/chat', {
         method: 'POST', signal: controller.signal, credentials: 'omit',
         headers: {'Content-Type': 'application/json'},
         body: JSON.stringify({message, lang})

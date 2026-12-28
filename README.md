@@ -170,7 +170,7 @@ Sau khi cấu hình: `nginx -t && systemctl reload nginx` (hoặc `systemctl rel
 
 ## 9. Hỏi Hermes với Nemotron
 
-Nút Hỏi/Ask trên trang chủ HTTP(S) gửi từng câu riêng tới POST `/api/chat`.
+Nút Hỏi/Ask trên trang chủ HTTP(S) gửi từng câu riêng tới POST `/concierge/chat`.
 Nginx chuyển tới `chat.cjs` trong Docker. Dịch vụ chỉ đọc danh mục phòng công khai
 từ config.js. Mỗi câu hỏi được gửi riêng tới NVIDIA NIM (Nemotron 3.5 Lightning).
 Không nhập thông tin nhạy cảm. Chỉ container chat nhận NVIDIA_API_KEY qua môi trường.

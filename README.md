@@ -9,7 +9,7 @@ Hermes (agent quản lý VPS) xuất hiện trong trang với vai **quản gia k
 
 ## 1. Tổng quan kỹ thuật
 
-- **Trang tĩnh thuần**: HTML + CSS + JavaScript thuần. Không framework, không build, không dependency, không backend.
+- **Trang tĩnh thuần**: HTML + CSS + JavaScript thuần. Không framework, không build, không dependency phía trình duyệt. Chat tùy chọn dùng Node.js và Ollama (mục 9).
 - Mở trực tiếp `index.html` cũng chạy được (không dùng `fetch` hay ES module, nên vẫn chạy với `file://`).
 - Toàn bộ hình vẽ là SVG do JS sinh ra, không có file ảnh nào.
 - Phụ thuộc bên ngoài duy nhất: **Google Fonts** (`Baloo 2`, `Ma Shan Zheng`). Nếu không tải được font, trang tự dùng font hệ thống.
@@ -156,7 +156,7 @@ Sau khi cấu hình: `nginx -t && systemctl reload nginx` (hoặc `systemctl rel
 
 - ⚠️ **Chưa được kiểm tra trực quan bằng công cụ tự động** (chỉ đã kiểm tra cú pháp JS). Sau khi deploy, Hermes nên chụp màn hình ở 1440×900 và 390×844, rồi kiểm tra: mái khớp với tường, cần cẩu không đè lên nhà, chữ trên các phòng đọc được.
 - Lời thoại, log, tiến độ hiện đều là **dữ liệu tĩnh/giả lập**.
-- Không thu thập dữ liệu người dùng, không có cookie.
+- Chat xử lý câu hỏi trên máy chủ nội bộ, không lưu hội thoại vào cơ sở dữ liệu.
 
 ## 8. Việc tiếp theo (đề xuất, chưa làm)
 
@@ -165,5 +165,28 @@ Sau khi cấu hình: `nginx -t && systemctl reload nginx` (hoặc `systemctl rel
    { "uptime_days": 41, "cpu": 12, "mem": 38, "workers_active": 3, "last_deploy": "chinese-app", "log": ["…"] }
    ```
    **Không** đưa IP, đường dẫn nội bộ, token hay tên dịch vụ nhạy cảm vào file này, vì nó công khai.
-2. **Bấm vào Hermes để chat** (lời đáp soạn sẵn trước; nếu sau này nối API thật thì phải giới hạn số câu hỏi và tuyệt đối không cho khách ra lệnh quản trị).
+
 3. Tự động cập nhật `progress` của phòng đang xây theo tiến độ thật của đội worker.
+
+## 9. Hỏi Hermes với Nemotron
+
+Nút Hỏi/Ask trên trang chủ HTTP(S) gửi từng câu riêng tới POST `/api/chat`.
+Nginx chuyển tới `chat.cjs` trong Docker. Dịch vụ chỉ đọc danh mục phòng công khai
+từ config.js và gọi Ollama nội bộ, không có công cụ quản trị hay khóa API.
+Hội thoại hiển thị tối đa 20 dòng và mất khi tải lại trang. Khi chạy file:// nút được ẩn.
+Khi chưa bật dịch vụ, khách nhận thông báo chat chưa sẵn sàng.
+
+Trên VPS dùng Docker rootless với user hermes, kiểm tra dung lượng trước khi bật.
+[Model nemotron-3-nano:4b](https://ollama.com/library/nemotron-3-nano/tags) tải khoảng 2,9 GB
+ngoài image Docker. Container Ollama giới hạn 6 GiB RAM và 2 CPU.
+Dùng profile chat cho cả các lần deploy tiếp theo (hoặc đặt COMPOSE_PROFILES=chat trong môi trường triển khai).
+
+```bash
+docker compose --profile chat up -d --build
+docker compose --profile chat exec -T ollama ollama pull nemotron-3-nano:4b
+```
+
+Model lưu trong volume models. Thử hỏi “Học tiếng Trung ở phòng nào?” sau khi tải.
+Giới hạn 600 ký tự, 6 yêu cầu/phút/IP theo địa chỉ Nginx nhìn thấy (có thể chung IP qua proxy),
+một lượt xử lý đồng thời và 90 giây mỗi lần gọi model. CPU chậm có thể gây timeout.
+Kiểm thử API với Ollama giả lập bằng `node --test chat.test.cjs` trên Node 22.

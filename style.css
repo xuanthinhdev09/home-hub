@@ -213,3 +213,5 @@ body.party .led { animation-duration: .2s !important; }
 #chatForm { display: flex; gap: 8px; }
 #question { flex: 1; min-width: 0; padding: 10px; font-size: 16px; border: 1px solid #94a3b8; border-radius: 12px; }
 #chatSend:disabled { opacity: .6; }
+
+#chatLog .reply a { color: #1746ac; text-decoration: underline; text-underline-offset: 2px; font-weight: 600; overflow-wrap: anywhere; }

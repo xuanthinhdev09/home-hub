@@ -234,6 +234,32 @@
     event.stopPropagation();
     chat.showModal();
   };
+  function renderReply(line, text) {
+    // Keep model output as text except for explicit web links and room paths.
+    const room = /^(?:https?:\/\/|\/(?![\\/])|hermes\.html(?:[?#]|$))/i;
+    const links = /\[([^\]\n]+)\]\(([^()\s]+)\)|(?<![\w/\\:])(?:https?:\/\/|\/(?![\\/])|hermes\.html\b)[^\s<>"'\x60*\[\]{}，。！？；：]*/giu;
+    line.replaceChildren();
+    let end = 0;
+    for (const match of text.matchAll(links)) {
+      let raw = match[2] || match[0].replace(/[.,!?;:]+$/, '');
+      while (!match[2] && raw.endsWith(')') &&
+             raw.split(')').length > raw.split('(').length) raw = raw.slice(0, -1);
+      if (!room.test(raw) || raw.includes('\\') || raw === '/' && !match[2]) continue;
+      let url;
+      try { url = new URL(raw, location.origin + '/'); } catch { continue; }
+      if (!['https:', 'http:'].includes(url.protocol) || url.username || url.password) continue;
+      const link = document.createElement('a');
+      link.href = url.href;
+      link.textContent = match[1] || raw;
+      if (url.origin !== location.origin) {
+        link.rel = 'noreferrer noopener';
+        link.textContent += match[1] ? ' (' + url.host + ')' : '';
+      }
+      line.append(text.slice(end, match.index), link);
+      end = match.index + (match[2] ? match[0].length : raw.length);
+    }
+    line.append(text.slice(end));
+  }
   function addLine(text, author) {
     const line = document.createElement('p');
     line.className = author;
@@ -263,7 +289,7 @@
       else {
         const data = response.ok && await response.json();
         if (typeof data.reply !== 'string') throw new Error();
-        line.textContent = data.reply;
+        renderReply(line, data.reply);
       }
     } catch {
       line.textContent = ui().chat.error;

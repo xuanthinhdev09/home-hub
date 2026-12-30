@@ -237,18 +237,47 @@ window.Art = (() => {
       }).join('');
       return `<g transform="translate(0 ${y})">${books}<path d="M28 0h108" stroke="#d89553" stroke-width="5"/></g>`;
     }).join('');
-    const bars = [5, 12, 21, 10, 25, 16, 7, 14, 6].map((h, j) =>
-      `<rect class="toeic-bar" x="${204 + j * 6}" y="${84 - h / 2}" width="3" height="${h}" rx="1.5" style="animation-delay:-${j * .17}s"/>`).join('');
+    const bars = [10, 19, 29, 17, 32, 24, 14, 26, 12].map((h, j) =>
+      `<rect class="toeic-bar" x="${210 + j * 7}" y="${80 - h / 2}" width="4" height="${h}" rx="2" style="animation-delay:-${j * .13}s"/>`).join('');
+    const words = ['journey', 'airport', 'ticket', 'luggage', 'boarding', 'arrival'];
+    const vocabulary = words.map((word, i) =>
+      `<text class="toeic-word" x="490" y="77" style="animation-delay:${i * 10}s">${word}</text>`).join('');
+    const cards = [['arrive', 'depart'], ['early', 'late']].map(([front, back], i) =>
+      `<g transform="translate(${451 + i * 78} 100) rotate(${i ? 5 : -5})">
+        <rect x="-34" y="-11" width="68" height="28" rx="4" fill="#073839"/>
+        <g class="toeic-card" style="--delay:${-i * 2}s">
+          <rect x="-34" y="-14" width="68" height="28" rx="4" fill="${i ? '#bff8e4' : '#ffe696'}"/>
+          <text y="6">${front}</text><text y="6">${back}</text>
+        </g>
+        <circle cy="-12" r="3.5" fill="#ef7045"/>
+      </g>`).join('');
+    const notes = [155, 181, 167].map((x, i) =>
+      `<g transform="translate(${x} 76)">
+        <path class="toeic-note" style="animation-delay:${-i * .8}s" fill="${i === 1 ? '#fff6a5' : '#105764'}"
+          d="M0 0v-17l10 4v5l-6-3V0a6 5 0 1 1-4-4z"/>
+      </g>`).join('');
     return `<svg class="art" viewBox="0 0 600 220" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
       <defs>
         <linearGradient id="toeicWall" x2="0" y2="1"><stop stop-color="#65c8bb"/><stop offset="1" stop-color="#e1f4cd"/></linearGradient>
         <linearGradient id="toeicLight" x2="0" y2="1"><stop stop-color="#fff5a2"/><stop offset="1" stop-color="#fffac6" stop-opacity=".2"/></linearGradient>
+        <radialGradient id="toeicGlow"><stop stop-color="#fffdd5"/><stop offset="1" stop-color="#ffdf68" stop-opacity="0"/></radialGradient>
+        <pattern id="toeicPanels" width="24" height="40" patternUnits="userSpaceOnUse">
+          <path stroke="#093e42" stroke-width="2" d="M1 0v40"/><path stroke="#327f72" d="M3 0v40"/>
+        </pattern>
       </defs>
       <rect width="600" height="220" fill="url(#toeicWall)"/>
       <path fill="#146460" d="M0 0h600v10H0zM0 144h600v41H0z"/>
+      <rect y="148" width="600" height="37" fill="url(#toeicPanels)"/>
+      <path stroke="#093e42" stroke-width="4" d="M0 145h600M0 183h600"/>
+      <path stroke="#ffc867" stroke-width="2" d="M0 10h600M0 148h600"/>
       <path fill="#98603e" d="M0 185h600v35H0z"/>
       <path stroke="#65402e" stroke-width="2" d="M0 197h600M0 210h600M75 185v12m95 0v13m160-25v12m96 0v13m90-25v12"/>
       <ellipse cx="288" cy="193" rx="150" ry="15" fill="#17837a" stroke="#ffce69" stroke-width="3"/>
+      <ellipse cx="288" cy="193" rx="138" ry="10" fill="none" stroke="#81d3ae" stroke-dasharray="6 4"/>
+      <path fill="#113837" opacity=".23" d="M31 40h111v148H31zM407 26h177v106H407zM154 148h263v20H154z"/>
+      <ellipse cx="85" cy="186" rx="67" ry="5" fill="#462918" opacity=".45"/>
+      <rect x="22" y="26" width="120" height="9" rx="3" fill="#86452a"/>
+      <path stroke="#f8ae55" stroke-width="3" d="M23 27h118"/>
       <rect x="31" y="35" width="102" height="147" rx="3" fill="#493432" stroke="#865135" stroke-width="8"/>
       ${shelves}
       <g text-anchor="middle" font-weight="800" font-size="12">
@@ -256,16 +285,15 @@ window.Art = (() => {
         <text x="80" y="94" fill="#493432">ENGLISH</text>
         <rect x="43" y="98" width="84" height="15" rx="3" fill="#248783"/>
         <text x="85" y="110" fill="white">GRAMMAR</text>
-        <rect x="404" y="24" width="158" height="93" rx="5" fill="#104e4b" stroke="#a66237" stroke-width="8"/>
-        <rect x="404" y="24" width="158" height="93" rx="4" fill="none" stroke="#ffce76" stroke-width="2"/>
-        <text x="483" y="47" fill="#ffdc79" font-size="15">VOCABULARY</text>
-        <path stroke="#9cdcca" d="M420 54h126"/>
-        <text x="483" y="74" fill="white" font-size="16">flight → gate</text>
-        <g transform="rotate(-6 449 97)"><rect x="418" y="84" width="62" height="25" rx="3" fill="#ffe696"/>
-          <text x="449" y="101" fill="#533722">arrive</text><circle cx="449" cy="86" r="3" fill="#ea6942"/></g>
-        <g transform="rotate(5 516 97)"><rect x="485" y="84" width="62" height="25" rx="3" fill="#bff8e4"/>
-          <text x="516" y="101" fill="#154940">depart</text><circle cx="516" cy="86" r="3" fill="#ea6942"/></g>
+        <rect x="405" y="22" width="170" height="101" rx="6" fill="#104e4b" stroke="#95552e" stroke-width="9"/>
+        <rect x="405" y="22" width="170" height="101" rx="5" fill="none" stroke="#ffce76" stroke-width="2"/>
+        <text x="490" y="43" fill="#ffdc79" font-size="16">VOCABULARY</text>
+        <path stroke="#83c9ad" d="M422 49h136"/>
+        <g fill="#fffce2" font-size="27" font-style="italic">${vocabulary}</g>
+        <g fill="#143d40" font-size="15">${cards}</g>
       </g>
+      <path stroke="#945531" stroke-width="6" stroke-linecap="round" d="M420 127h145"/>
+      <path stroke="ivory" stroke-width="4" d="M535 122h17"/>
       <path d="M161 145v42h14v-26h222v26h14v-42" fill="#72402d"/>
       <rect x="148" y="139" width="276" height="12" rx="4" fill="#b46939"/>
       <rect x="148" y="137" width="276" height="6" rx="3" fill="#ffbc66"/>
@@ -274,6 +302,7 @@ window.Art = (() => {
       <circle cx="365" cy="80" r="5" fill="#ffc756"/>
       <path fill="#175558" d="M357 137q2-14 40 0z"/>
       <path fill="url(#toeicLight)" d="M295 83l38 14-8 40h-111z"/>
+      <ellipse class="toeic-glow" cx="301" cy="100" rx="70" ry="53" fill="url(#toeicGlow)"/>
       <g transform="rotate(24 316 86)">
         <circle cx="316" cy="90" r="9" fill="#fffac1"/>
         <path d="M293 91q4-26 23-26t23 26z" fill="#f3a528" stroke="#ac602a" stroke-width="2"/>
@@ -285,16 +314,39 @@ window.Art = (() => {
       <path stroke="#c3a97b" fill="none" stroke-width="2" d="M277 118v17m-42-16h32m-35 5h30m25-5h32m-32 5h25"/>
       <path class="toeic-page" fill="#fffef0" stroke="#e8cb93" d="M277 135v-18q22-10 48-7l9 23q-35-7-57 2"/>
       <!-- Listening station -->
-      <rect x="194" y="64" width="70" height="40" rx="9" fill="#125154"/>
+      <rect x="200" y="58" width="80" height="46" rx="10" fill="#093e42" stroke="#f9ce79" stroke-width="3"/>
       <g fill="#ffdb70">${bars}</g>
+      ${notes}
+      <ellipse cx="179" cy="137" rx="31" ry="4" fill="#683e28" opacity=".55"/>
+      <g class="toeic-headphones">
       <path d="M156 121v-12a23 23 0 0 1 46 0v12" fill="none" stroke="#193747" stroke-width="9"/>
       <path d="M156 111a23 23 0 0 1 46 0" fill="none" stroke="#ffbb42" stroke-width="4"/>
       <g fill="#ffbb42" stroke="#203c45" stroke-width="4">
         <rect x="149" y="111" width="17" height="24" rx="7"/><rect x="192" y="111" width="17" height="24" rx="7"/>
       </g>
+      <path stroke="#fff1a7" stroke-width="3" d="M155 118v9m43-9v9"/>
+      </g>
+      <!-- Owl perched on a stack of dictionaries -->
+      <ellipse cx="472" cy="185" rx="51" ry="5" fill="#412920" opacity=".5"/>
+      <rect x="431" y="174" width="83" height="11" rx="3" fill="#df7148"/>
+      <path stroke="#fff0bd" stroke-width="5" d="M437 179h74"/>
+      <g transform="translate(472 151)">
+        <path fill="#083f49" d="M-23-23l12 6q11-4 22 0l12-6-2 16q9 31-21 31T-21-7z"/>
+        <ellipse cy="10" rx="16" ry="12" fill="#ffefb5"/>
+        <path d="M-9 10l3 3 3-3m6 0 3 3 3-3M-3 15l3 3 3-3" stroke="#d7973e" stroke-width="2" fill="none"/>
+        ${[-1, 1].map(side => `<g transform="scale(${side} 1)">
+          <path class="toeic-wing" fill="#209e94" stroke="#083f49" stroke-width="2" d="M18 1q14-3 13 19-16-3-13-19"/>
+          <circle cx="10" cy="-4" r="11" fill="#fffbee" stroke="#ffbd40" stroke-width="3"/>
+          <g class="toeic-eye"><circle cx="10" cy="-4" r="6" fill="#142d39"/><circle cx="8" cy="-6" r="2" fill="white"/></g>
+          <ellipse cx="10" cy="22" rx="6" ry="3" fill="#ffbd40"/>
+        </g>`).join('')}
+        <path fill="#ffad25" d="M-5 3l5-3 5 3-5 6z"/>
+      </g>
+      <g transform="translate(168 36) scale(.8)">
       <path fill="#167364" d="M480 153q-38-2-36-25 23-3 36 25-16-30 4-36 12 13 0 34 9-27 30-23-3 20-34 25"/>
       <path fill="#ffbd56" d="M461 150h42l-6 35h-30z"/>
       <rect x="458" y="148" width="48" height="8" rx="3" fill="#ffdc88"/>
+      </g>
     </svg>`;
   }
 

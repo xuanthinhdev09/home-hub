@@ -232,17 +232,52 @@ body.party .led { animation-duration: .2s !important; }
   padding: .8cqw 2cqw; color: #073e40; box-shadow: 0 2px #a66325;
 }
 .room-toeic:is(:hover, :focus-visible) .cta { background: #fff1ae; }
-.toeic-bar { transform-box: fill-box; transform-origin: center; }
-.toeic-page { opacity: 0; transform-box: fill-box; transform-origin: left center; }
-@media (prefers-reduced-motion: no-preference) {
-  .toeic-bar { animation: toeic-sound 1s ease-in-out infinite alternate; }
-  .toeic-page { animation: toeic-turn 6s ease-in-out infinite; }
+.room-toeic :is(.toeic-bar, .toeic-card, .toeic-eye, .toeic-wing, .toeic-page, .toeic-word) {
+  transform-box: fill-box;
+  transform-origin: center;
 }
-@keyframes toeic-sound { to { transform: scaleY(.3); } }
+.room-toeic .toeic-wing { transform-origin: 12% 10%; }
+.room-toeic .toeic-page { opacity: 0; transform-origin: left center; }
+.toeic-word:not(:first-child), .toeic-card text:last-child { opacity: 0; }
+@media (prefers-reduced-motion: no-preference) {
+  .toeic-bar { animation: toeic-sound .4s ease-in-out infinite alternate; }
+  .toeic-headphones { animation: toeic-beat .8s ease-in-out infinite; }
+  .toeic-note { animation: toeic-rise 2.4s ease-out infinite; }
+  .toeic-glow { animation: toeic-light 2s ease-in-out infinite alternate; }
+  .toeic-page { animation: toeic-turn 4s ease-in-out infinite; }
+  .toeic-eye { animation: toeic-blink 3.6s infinite; }
+  .toeic-wing { animation: toeic-wave 3s ease-in-out infinite; }
+  .toeic-card { animation: toeic-flip 4s ease-in-out var(--delay) infinite; }
+  .toeic-card text { animation: toeic-face 8s steps(1) var(--delay) infinite; }
+  .toeic-card text:last-child { animation-delay: calc(var(--delay) - 4s); }
+  /* Six 10-second slots. Reveal the letters during the first two seconds. */
+  .toeic-word { animation: toeic-write 60s linear infinite; }
+}
+@keyframes toeic-write {
+  0% { opacity: 1; clip-path: inset(-10% 100% -10% -10%); }
+  3.33%, 16% { opacity: 1; clip-path: inset(-10%); }
+  16.6667%, 100% { opacity: 0; clip-path: inset(-10%); }
+}
+@keyframes toeic-face { 0%, 74% { opacity: 1; } 24% { opacity: 0; } }
+@keyframes toeic-flip { 0%, 24%, 72%, 100% { transform: scaleX(1); } 48% { transform: scaleX(0); } }
+@keyframes toeic-wave {
+  0%, 45%, 75%, 100% { transform: rotate(0); }
+  60%, 87% { transform: rotate(-80deg); }
+}
+@keyframes toeic-blink { 0%, 62%, 69%, 100% { transform: scaleY(1); } 65% { transform: scaleY(.1); } }
+@keyframes toeic-light { to { opacity: .48; } }
+@keyframes toeic-sound { to { transform: scaleY(.2); } }
+@keyframes toeic-beat { 50% { transform: translateY(-9px); } }
+@keyframes toeic-rise {
+  0%, 100% { opacity: 0; }
+  14%, 72% { opacity: 1; }
+  50% { transform: translate(5px,-12px); }
+  100% { transform: translate(-3px,-27px); }
+}
 @keyframes toeic-turn {
-  0%, 69%, 100% { opacity: 0; transform: scaleX(1); }
-  73% { opacity: 1; transform: scaleX(1); }
-  83% { transform: scaleX(.05) skewY(-16deg); }
-  93% { opacity: 1; transform: scaleX(-1); }
-  97% { opacity: 0; transform: scaleX(-1); }
+  0%, 45%, 100% { opacity: 0; transform: scaleX(1); }
+  50% { opacity: 1; transform: scaleX(1); }
+  70% { transform: scaleX(.06) skewY(-21deg); }
+  90% { opacity: 1; transform: scaleX(-1); }
+  95% { opacity: 0; transform: scaleX(-1); }
 }

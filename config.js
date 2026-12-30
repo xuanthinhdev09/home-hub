@@ -18,14 +18,14 @@ window.HOUSE_CONFIG = {
         {
           level: "3F",
           rooms: [
-            { type: "toeic", title: "ASTRA TOEIC 800", desc: "Cùng luyện nghe và đọc tiếng Anh để chinh phục TOEIC 800!", cta: "Start Learning →", url: "/toeic/" }
+            { type: "construction", title: "Phòng #3", desc: "Dự án tiếp theo — đội worker của Hermes đang thi công.", progress: 35 },
+            { type: "construction", title: "Phòng #4", desc: "Mới đổ móng. Chưa ai biết sẽ là gì…", progress: 8 }
           ]
         },
         {
           level: "2F",
           rooms: [
-            { type: "construction", title: "Phòng #3", desc: "Dự án tiếp theo — đội worker của Hermes đang thi công.", progress: 35 },
-            { type: "construction", title: "Phòng #4", desc: "Mới đổ móng. Chưa ai biết sẽ là gì…", progress: 8 }
+            { type: "toeic", title: "ASTRA TOEIC 800", desc: "Cùng luyện nghe và đọc tiếng Anh để chinh phục TOEIC 800!", cta: "Start Learning →", url: "/toeic/" }
           ]
         },
         {
@@ -105,14 +105,14 @@ window.HOUSE_CONFIG = {
         {
           level: "3F",
           rooms: [
-            { type: "toeic", title: "ASTRA TOEIC 800", desc: "Practice listening and reading on your way to TOEIC 800!", cta: "Start Learning →", url: "/toeic/" }
+            { type: "construction", title: "Room #3", desc: "Next project — Hermes' workers are constructing it.", progress: 35 },
+            { type: "construction", title: "Room #4", desc: "Just laid foundation. No one knows what it'll be…", progress: 8 }
           ]
         },
         {
           level: "2F",
           rooms: [
-            { type: "construction", title: "Room #3", desc: "Next project — Hermes' workers are constructing it.", progress: 35 },
-            { type: "construction", title: "Room #4", desc: "Just laid foundation. No one knows what it'll be…", progress: 8 }
+            { type: "toeic", title: "ASTRA TOEIC 800", desc: "Practice listening and reading on your way to TOEIC 800!", cta: "Start Learning →", url: "/toeic/" }
           ]
         },
         {

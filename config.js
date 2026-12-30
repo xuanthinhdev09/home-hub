@@ -16,6 +16,12 @@ window.HOUSE_CONFIG = {
 
       floors: [
         {
+          level: "3F",
+          rooms: [
+            { type: "toeic", title: "ASTRA TOEIC 800", desc: "Cùng luyện nghe và đọc tiếng Anh để chinh phục TOEIC 800!", cta: "Start Learning →", url: "/toeic/" }
+          ]
+        },
+        {
           level: "2F",
           rooms: [
             { type: "construction", title: "Phòng #3", desc: "Dự án tiếp theo — đội worker của Hermes đang thi công.", progress: 35 },
@@ -96,6 +102,12 @@ window.HOUSE_CONFIG = {
       tagline: "A house never finished — Hermes and the crew are still building.",
 
       floors: [
+        {
+          level: "3F",
+          rooms: [
+            { type: "toeic", title: "ASTRA TOEIC 800", desc: "Practice listening and reading on your way to TOEIC 800!", cta: "Start Learning →", url: "/toeic/" }
+          ]
+        },
         {
           level: "2F",
           rooms: [

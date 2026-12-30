@@ -154,6 +154,7 @@
         lastHover = el;
         scheduleIdle();
         if (r.type === 'server') say(ui().sayServerHover);
+        else if (r.type === 'toeic') say(r.desc);
         else if (r.type === 'study') say(`${ui().sayStudyHoverPrefix}${curHanzi[0]} (${curHanzi[1]})${ui().sayStudyHoverSuffix}${hanziMeaning(curHanzi)}”.`);
         else say(`${r.title}${ui().sayConstructionHoverPrefix}${r.progress || 0}${ui().sayConstructionHoverSuffix}`);
       });
@@ -184,10 +185,11 @@
     el.className = `room room-${r.type}`;
     if (live) el.href = r.url || '#';
     else { el.tabIndex = 0; el.setAttribute('role', 'button'); }
-    const art = r.type === 'server' ? Art.server() : r.type === 'study' ? Art.study() : Art.construction(600 / n, wip++);
+    const art = r.type === 'server' ? Art.server() : r.type === 'study' ? Art.study() :
+      r.type === 'toeic' ? Art.toeic() : Art.construction(600 / n, wip++);
     el.innerHTML = art + `<div class="plaque"><span class="lvl">${f.level}</span><b>${r.title}</b><p>${r.desc || ''}</p>
       ${live ? '' : `<div class="progress"><i style="width:${r.progress || 0}%"></i></div>`}</div>
-      ${live ? `<span class="cta">${ui().cta}</span>` : ''}
+      ${live ? `<span class="cta">${r.cta || ui().cta}</span>` : ''}
       ${r.type === 'server' ? `<span class="status"><i></i>${ui().statusOnline}</span>` : ''}`;
     el._room = r;
     return el;

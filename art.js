@@ -225,6 +225,79 @@ window.Art = (() => {
     </svg>`;
   }
 
+  /* ---------- Astra TOEIC ---------- */
+  function toeic() {
+    const colors = ['#e67852', '#108780', '#edb640', '#305377', '#83c9ad'];
+    const shelves = [77, 146, 181].map((y, row) => {
+      const books = Array.from({ length: 10 }, (_, j) => {
+        const h = 20 + (j * 7 + row * 3) % 12;
+        return `<g transform="translate(${37 + j * 9} ${-h})">
+          <rect width="8" height="${h}" rx="1" fill="${colors[(j + row) % 5]}"/>
+          <path d="M1 4h6M1 ${h - 4}h6" stroke="#fff1bc"/></g>`;
+      }).join('');
+      return `<g transform="translate(0 ${y})">${books}<path d="M28 0h108" stroke="#d89553" stroke-width="5"/></g>`;
+    }).join('');
+    const bars = [5, 12, 21, 10, 25, 16, 7, 14, 6].map((h, j) =>
+      `<rect class="toeic-bar" x="${204 + j * 6}" y="${84 - h / 2}" width="3" height="${h}" rx="1.5" style="animation-delay:-${j * .17}s"/>`).join('');
+    return `<svg class="art" viewBox="0 0 600 220" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+      <defs>
+        <linearGradient id="toeicWall" x2="0" y2="1"><stop stop-color="#65c8bb"/><stop offset="1" stop-color="#e1f4cd"/></linearGradient>
+        <linearGradient id="toeicLight" x2="0" y2="1"><stop stop-color="#fff5a2"/><stop offset="1" stop-color="#fffac6" stop-opacity=".2"/></linearGradient>
+      </defs>
+      <rect width="600" height="220" fill="url(#toeicWall)"/>
+      <path fill="#146460" d="M0 0h600v10H0zM0 144h600v41H0z"/>
+      <path fill="#98603e" d="M0 185h600v35H0z"/>
+      <path stroke="#65402e" stroke-width="2" d="M0 197h600M0 210h600M75 185v12m95 0v13m160-25v12m96 0v13m90-25v12"/>
+      <ellipse cx="288" cy="193" rx="150" ry="15" fill="#17837a" stroke="#ffce69" stroke-width="3"/>
+      <rect x="31" y="35" width="102" height="147" rx="3" fill="#493432" stroke="#865135" stroke-width="8"/>
+      ${shelves}
+      <g text-anchor="middle" font-weight="800" font-size="12">
+        <rect x="37" y="82" width="86" height="15" rx="3" fill="#ffce65"/>
+        <text x="80" y="94" fill="#493432">ENGLISH</text>
+        <rect x="43" y="98" width="84" height="15" rx="3" fill="#248783"/>
+        <text x="85" y="110" fill="white">GRAMMAR</text>
+        <rect x="404" y="24" width="158" height="93" rx="5" fill="#104e4b" stroke="#a66237" stroke-width="8"/>
+        <rect x="404" y="24" width="158" height="93" rx="4" fill="none" stroke="#ffce76" stroke-width="2"/>
+        <text x="483" y="47" fill="#ffdc79" font-size="15">VOCABULARY</text>
+        <path stroke="#9cdcca" d="M420 54h126"/>
+        <text x="483" y="74" fill="white" font-size="16">flight → gate</text>
+        <g transform="rotate(-6 449 97)"><rect x="418" y="84" width="62" height="25" rx="3" fill="#ffe696"/>
+          <text x="449" y="101" fill="#533722">arrive</text><circle cx="449" cy="86" r="3" fill="#ea6942"/></g>
+        <g transform="rotate(5 516 97)"><rect x="485" y="84" width="62" height="25" rx="3" fill="#bff8e4"/>
+          <text x="516" y="101" fill="#154940">depart</text><circle cx="516" cy="86" r="3" fill="#ea6942"/></g>
+      </g>
+      <path d="M161 145v42h14v-26h222v26h14v-42" fill="#72402d"/>
+      <rect x="148" y="139" width="276" height="12" rx="4" fill="#b46939"/>
+      <rect x="148" y="137" width="276" height="6" rx="3" fill="#ffbc66"/>
+      <!-- Reading light -->
+      <path d="M378 136l-13-56-35-8" fill="none" stroke="#174649" stroke-width="7" stroke-linejoin="round"/>
+      <circle cx="365" cy="80" r="5" fill="#ffc756"/>
+      <path fill="#175558" d="M357 137q2-14 40 0z"/>
+      <path fill="url(#toeicLight)" d="M295 83l38 14-8 40h-111z"/>
+      <g transform="rotate(24 316 86)">
+        <circle cx="316" cy="90" r="9" fill="#fffac1"/>
+        <path d="M293 91q4-26 23-26t23 26z" fill="#f3a528" stroke="#ac602a" stroke-width="2"/>
+        <path stroke="#ffe081" stroke-width="4" d="M292 91h48"/>
+      </g>
+      <!-- Open book -->
+      <path fill="#166366" d="M221 126h113l6 13H215z"/>
+      <path fill="#fff8d8" d="M277 136q-23-8-58-2l10-20q28-6 48 3 21-9 48-3l10 20q-35-6-58 2"/>
+      <path stroke="#c3a97b" fill="none" stroke-width="2" d="M277 118v17m-42-16h32m-35 5h30m25-5h32m-32 5h25"/>
+      <path class="toeic-page" fill="#fffef0" stroke="#e8cb93" d="M277 135v-18q22-10 48-7l9 23q-35-7-57 2"/>
+      <!-- Listening station -->
+      <rect x="194" y="64" width="70" height="40" rx="9" fill="#125154"/>
+      <g fill="#ffdb70">${bars}</g>
+      <path d="M156 121v-12a23 23 0 0 1 46 0v12" fill="none" stroke="#193747" stroke-width="9"/>
+      <path d="M156 111a23 23 0 0 1 46 0" fill="none" stroke="#ffbb42" stroke-width="4"/>
+      <g fill="#ffbb42" stroke="#203c45" stroke-width="4">
+        <rect x="149" y="111" width="17" height="24" rx="7"/><rect x="192" y="111" width="17" height="24" rx="7"/>
+      </g>
+      <path fill="#167364" d="M480 153q-38-2-36-25 23-3 36 25-16-30 4-36 12 13 0 34 9-27 30-23-3 20-34 25"/>
+      <path fill="#ffbd56" d="M461 150h42l-6 35h-30z"/>
+      <rect x="458" y="148" width="48" height="8" rx="3" fill="#ffdc88"/>
+    </svg>`;
+  }
+
   /* ---------- Phòng đang thi công ---------- */
   function construction(w, i) {
     const v = i % 2, id = 'c' + i;
@@ -378,5 +451,5 @@ window.Art = (() => {
     </svg>`;
   }
 
-  return { server, study, construction, roof, crane, yard, hills, avatar };
+  return { server, study, toeic, construction, roof, crane, yard, hills, avatar };
 })();

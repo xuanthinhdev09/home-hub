@@ -41,6 +41,7 @@ test('Hermes validates input and uses NVIDIA NIM', async t => {
   release(Response.json({}));
   assert.equal((await first).status, 502);
   assert.equal((await post(input)).status, 429);
+  assert.equal((await post({...input, message:'Làm sao tăng 20 điểm TOEIC?'})).status, 429);
 });
 
 test('directory matches the public snapshot and both chat languages', async t => {
@@ -64,4 +65,38 @@ test('directory matches the public snapshot and both chat languages', async t =>
     assert.match(reply, /(?:Tầng 1|1F) — (?:Thư Phòng|Study).*(?:tiếng Trung|Chinese).*\/hsk/);
     assert.match(reply, /B1 — (?:Phòng Máy|Server Room) · Hermes/);
   }
+});
+
+test('directory questions and corrections work without NIM quota', async t => {
+  const server = createChat(assert.fail, '', 0);
+  await new Promise(resolve => server.listen(0, '127.0.0.1', resolve));
+  t.after(() => server.close());
+  async function ask(message, lang = 'vi') {
+    const res = await fetch('http://127.0.0.1:' + server.address().port + '/api/chat', {
+      method:'POST', headers:{'Content-Type':'application/json'}, body:JSON.stringify({lang,message})
+    });
+    assert.equal(res.status, 200, message);
+    return (await res.json()).reply;
+  }
+  const plan = await ask('Nhà có mấy tầng?');
+  assert.match(plan, /4 tầng, gồm 3 tầng nổi và 1 tầng hầm/);
+  assert.match(plan, /Tầng 3 — Phòng #3 đang xây dựng .*Phòng #4 đang xây dựng/);
+  assert.match(plan, /Tầng 2 — ASTRA TOEIC 800 .*\/toeic\//);
+  assert.match(plan, /Tầng 1 — Thư Phòng .*tiếng Trung.*\/hsk/);
+  assert.match(plan, /B1 — Phòng Máy · Hermes/);
+  const correction = await ask('kiểm tra lại xem, tôi thấy tầng 2 là toeic mà');
+  assert.match(correction, /đính chính theo cấu hình.*\n.*\nTầng 2 — ASTRA TOEIC 800 .*\/toeic\//);
+  assert.doesNotMatch(correction, /giao diện|mình thấy|đã nhìn/i);
+  for (const [question, expected] of [
+    ['Phòng #4 ở tầng mấy?', /Tầng 3 — .*Phòng #4/],
+    ['Tầng 2 có gì?', /Tầng 2 — ASTRA/],
+    ['B1 có gì?', /B1 — Phòng Máy/],
+    ['Thư phòng nằm ở đâu?', /Tầng 1 — Thư Phòng/],
+    ['Phòng Máy Hermes ở đâu?', /B1 — Phòng Máy/],
+    ['Nha co bao nhieu phong?', /5 phòng/]
+  ]) assert.match((await ask(question)).split('\n').slice(0,2).join('\n'), expected, question);
+  assert.match(await ask('TOEIC ở tầng 1 đúng không?'), /nằm ở 2F\.\n.*\nTầng 2 — ASTRA/);
+  assert.match(await ask('Phòng #40 ở đâu?'), /Không có phòng #40/);
+  assert.match(await ask('Phòng 4 ở tầng 4 à?'), /Không có tầng 4\..*\n.*\nTầng 3 — .*Phòng #4/);
+  assert.match(await ask('How many floors are there?', 'en'), /4 floors .*3 above ground, 1 below ground/);
 });

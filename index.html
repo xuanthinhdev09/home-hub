@@ -36,7 +36,7 @@
   <link rel="modulepreload" href="https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/objects/Sky.js">
   <link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@400;600;800&family=Ma+Shan+Zheng&display=swap" rel="stylesheet" media="print" onload="this.media='all'">
   <noscript><link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@400;600;800&family=Ma+Shan+Zheng&display=swap" rel="stylesheet"></noscript>
-  <link rel="stylesheet" href="style.css?v=10">
+  <link rel="stylesheet" href="style.css?v=11">
   <script>
   (() => {
     if (new URLSearchParams(location.search).get('view') === '2d') return;
@@ -75,7 +75,43 @@
   </style>
 </head>
 <body>
-  <div id="loader3d" aria-hidden="true"><div class="loader-ring"></div></div>
+  <div id="loader3d" aria-hidden="true">
+    <div class="ld-grid"></div>
+    <div class="ld-card">
+      <svg class="ld-house" viewBox="0 0 220 175" fill="none" stroke-linecap="round" stroke-linejoin="round">
+        <!-- Khói ống khói -->
+        <circle class="ld-puff p1" cx="71" cy="24" r="3.5"/>
+        <circle class="ld-puff p2" cx="76" cy="17" r="4.5"/>
+        <circle class="ld-puff p3" cx="83" cy="11" r="3"/>
+        <!-- Cần cẩu mini bên phải -->
+        <path class="ld-draw d4" d="M184 156 V30 M190 156 V30 M184 44 L190 30 M162 34 H204 M187 22 L168 34 M187 22 L202 34 M168 34 V56" stroke-width="1.6"/>
+        <rect class="ld-crane-load" x="164" y="56" width="8" height="6" rx="1"/>
+        <!-- Ống khói & mái ngói -->
+        <path class="ld-draw d1" d="M66 54 V32 H76 V47" stroke-width="2"/>
+        <path class="ld-draw d1" d="M36 68 L104 26 L172 68" stroke-width="2.6"/>
+        <circle class="ld-draw d2" cx="104" cy="52" r="7" stroke-width="1.8"/>
+        <!-- Khung nhà 3 tầng + tầng hầm B1 -->
+        <path class="ld-draw d2" d="M44 68 V156 H164 V68" stroke-width="2.2"/>
+        <!-- Đường sàn các tầng + mặt đất -->
+        <path class="ld-draw d3" d="M42 94 H166 M42 122 H166 M24 156 H204" stroke-width="1.8"/>
+        <!-- Vách ngăn tầng 3F đang thi công -->
+        <path class="ld-draw d3" d="M104 68 V94" stroke-width="1.6" stroke-dasharray="3 3"/>
+        <!-- Tầng hầm B1 -->
+        <path class="ld-draw d4" d="M44 156 V170 H164 V156" stroke-width="1.6" opacity=".65"/>
+        <!-- Cầu thang hông phải -->
+        <path class="ld-draw d4" d="M164 122 H174 V108 H164 M164 94 H174 V80 H164" stroke-width="1.5"/>
+        <!-- Ánh sáng từng phòng bật lần lượt -->
+        <rect class="ld-win w-b1" x="54" y="159" width="100" height="8" rx="2"/>
+        <rect class="ld-win w-1f" x="54" y="128" width="100" height="22" rx="3"/>
+        <rect class="ld-win w-2f" x="54" y="100" width="100" height="16" rx="3"/>
+        <rect class="ld-win w-3f" x="54" y="74" width="44" height="14" rx="2.5"/>
+        <rect class="ld-win w-3f2" x="110" y="74" width="44" height="14" rx="2.5"/>
+      </svg>
+      <div class="ld-brand">HOME HUB</div>
+      <div class="ld-bar"><i></i></div>
+      <div class="ld-sub">Building 3D House…</div>
+    </div>
+  </div>
   <div id="sky" aria-hidden="true">
     <div class="stars"></div>
     <div class="sun"></div>

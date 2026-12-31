@@ -222,7 +222,7 @@ code { font-family: 'JetBrains Mono', monospace; font-size: 0.9em; background: #
 }
 .rack-row {
   display: grid;
-  grid-template-columns: repeat(4, minmax(66px, 1fr));
+  grid-template-columns: repeat(3, minmax(66px, 1fr));
   gap: 10px;
   flex: 1;
 }

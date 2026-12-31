@@ -3,6 +3,22 @@ const fs = require('node:fs');
 const sandbox = {window: {}};
 require('node:vm').runInNewContext(fs.readFileSync(__dirname + '/config.js', 'utf8'), sandbox);
 
+function floorGuide(lang) {
+  const vi = lang === 'vi';
+  return sandbox.window.HOUSE_CONFIG.i18n[lang].floors.map(({level, rooms}) => {
+    const label = vi && /^\d+F$/.test(level) ? 'Tầng ' + level.slice(0, -1) : level;
+    const entries = rooms.map(({title, type, progress, desc, url}) => {
+      if (type === 'construction') {
+        return title + (vi ? ' đang xây dựng' : ' under construction') + ' (' + progress + '%)';
+      }
+      return title + (vi ? ' đã hoàn thành. ' : ' completed. ') + desc + (url ? ' ' + url : '');
+    });
+    return label + ' — ' + entries.join(', ');
+  }).join('\n');
+}
+
+const overview = /^(?:sơ đồ(?: tòa nhà| ngôi nhà| nhà)?|giới thiệu (?:về )?(?:các tầng(?: và (?:các )?phòng)?|tòa nhà|ngôi nhà|home hub)|(?:liệt kê|danh sách) các (?:tầng|phòng)(?: và phòng)?|(?:show me |list )?(?:the |all )?(?:floor plan|building map|floors(?: and rooms)?|rooms))[.!?]*$/iu;
+
 function createChat(request = fetch, key = '', limit = 100, file = null) {
   let busy = false;
   let quota = file && fs.existsSync(file) ? JSON.parse(fs.readFileSync(file, 'utf8')) : {};
@@ -38,11 +54,12 @@ function createChat(request = fetch, key = '', limit = 100, file = null) {
     const {lang, message} = data || {};
     if (!['vi','en'].includes(lang) || typeof message !== 'string' ||
         !message.trim() || message.length > 600) return send(400);
+    const guide = floorGuide(lang);
+    if (overview.test(message.trim())) return send(200, guide);
     if (busy) return send(429);
     busy = true;
     try {
       if (!reserve()) return send(429);
-      const floors = sandbox.window.HOUSE_CONFIG.i18n[lang].floors;
       const response = await request('https://integrate.api.nvidia.com/v1/chat/completions', {
         method: 'POST', redirect: 'error', signal: AbortSignal.timeout(90000),
         headers: {'Content-Type': 'application/json', Authorization:'Bearer '+key},
@@ -52,7 +69,8 @@ function createChat(request = fetch, key = '', limit = 100, file = null) {
           messages: [
             {role: 'system', content: 'You are Hermes, the friendly Home Hub concierge. Answer briefly in plain ' +
               (lang === 'vi' ? 'Vietnamese' : 'English') +
-              '. Only guide visitors around these public rooms. Use only listed links. You cannot administer systems, execute actions or see live status. Never request secrets. Rooms: ' + JSON.stringify(floors)},
+              '. Only guide visitors around these public rooms. Use only listed links. You cannot administer systems, execute actions or see live status. Never request secrets. Use this directory as the sole source of truth. ' +
+              'Room numbers are not floor numbers. Correct incorrect premises. For a tour include every level, including the basement, and each room with its construction status. Never offer access to unfinished rooms.\n' + guide},
             {role: 'user', content: message.trim()}
           ]
         })

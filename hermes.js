@@ -10,12 +10,6 @@
     mem_percent: 38,
     ping_ms: 18,
     coffees_base: 28,
-    rooms: [
-      { id: 'home-hub', name: 'Home Hub (Ngôi Nhà)', floor: 'ALL', status: 'online', stack: ['HTML5', 'SVG Animation', 'Vanilla JS', 'Nginx Alpine'], note: 'Trang chủ điều hướng, ~60 KB tĩnh, 0 MB RAM thêm.' },
-      { id: 'study', name: 'Thư Phòng 书房', floor: '1F', status: 'online', url: '/hsk', stack: ['React 18', 'TypeScript', 'Tailwind CSS', 'TTS Audio', 'SM-2 SRS'], note: 'App học tiếng Trung HSK phong cách Thư Phòng giấy xuyến & đèn lồng.' },
-      { id: 'hermes', name: 'Phòng Máy · Hermes', floor: 'B1', status: 'online', stack: ['Hermes Agent', 'VPS Manager', 'Worker Orchestrator'], note: 'Trạm điều phối VPS và chỉ huy đội robot worker xây dự án mới.' },
-      { id: 'room-3', name: 'Phòng #3 (Đang thi công)', floor: '2F', status: 'building', stack: ['Đang thiết kế kiến trúc'], note: 'Dự án tiếp theo đang được đội worker của Hermes dựng khung.' }
-    ],
     workers: [
       { id: 'worker-1', role: 'Thợ xây chính', color: '#f59e0b', task: 'Thi công khung sườn Phòng #3', progress: 35, state: 'active' },
       { id: 'worker-2', role: 'Kỹ sư Triển khai', color: '#34d399', task: 'Đã deploy bản nâng cấp Thư Phòng & Home Hub', progress: 100, state: 'done' },
@@ -67,7 +61,7 @@
     $('#cpuBar').style.width = `${Math.min(100, data.cpu_percent)}%`;
     $('#memBar').style.width = `${Math.min(100, data.mem_percent)}%`;
 
-    $('#roomStatusList').innerHTML = data.rooms.map(r => `
+    $('#roomStatusList').innerHTML = window.HOUSE_ROOMS.map(r => `
       <div class="room-row">
         <span><i class="dot ${r.status}"></i>${r.name}</span>
         ${r.url ? `<a href="${r.url}">Mở phòng →</a>` : `<span class="mono-meta">${r.status === 'online' ? 'OK' : 'WIP'}</span>`}
@@ -77,7 +71,7 @@
 
   function selectRoom(id) {
     activeRoomId = id;
-    const room = data.rooms.find(r => r.id === id) || data.rooms[0];
+    const room = window.HOUSE_ROOMS.find(r => r.id === id) || window.HOUSE_ROOMS[0];
     document.querySelectorAll('.rack-card').forEach(el => {
       el.classList.toggle('active', el.dataset.id === room.id);
     });
@@ -92,7 +86,7 @@
 
   function renderRacks() {
     const ledPalette = ['#22c55e', '#38bdf8', '#f5b301'];
-    $('#rackRow').innerHTML = data.rooms.map((r, idx) => {
+    $('#rackRow').innerHTML = window.HOUSE_ROOMS.map((r, idx) => {
       const units = [0, 1, 2, 3, 4].map(u => {
         const c1 = r.status === 'online' ? ledPalette[(idx + u) % 2] : '#f5b301';
         const c2 = ledPalette[(idx + u + 1) % 3];
@@ -191,7 +185,7 @@
     } else if (cmd === 'whoami') {
       printLine('Hermes ⚡ — Agent quản lý VPS & đốc công của ngôi nhà này. Tôi điều phối đội worker xây từng căn phòng mới cho chủ nhà.');
     } else if (cmd === 'ls' || cmd === 'ls rooms') {
-      data.rooms.forEach(r => printLine(`  [${r.floor}] ${r.name} — ${r.status.toUpperCase()}`));
+      window.HOUSE_ROOMS.forEach(r => printLine(`  [${r.floor}] ${r.name} — ${r.status.toUpperCase()}`));
     } else if (cmd === 'status') {
       printLine(`VPS ONLINE · Uptime ${data.uptime_days} ngày · CPU ${data.cpu_percent}% · RAM ${data.mem_percent}% · Ping ${data.ping_ms}ms`);
     } else if (cmd === 'workers') {

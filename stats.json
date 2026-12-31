@@ -12,8 +12,40 @@
       "name": "Home Hub (Ngôi Nhà)",
       "floor": "ALL",
       "status": "online",
-      "stack": ["HTML5", "SVG Animation", "Vanilla JS", "Nginx Alpine"],
+      "stack": [
+        "HTML5",
+        "SVG Animation",
+        "Vanilla JS",
+        "Nginx Alpine"
+      ],
       "note": "Trang chủ điều hướng, ~60 KB tĩnh, 0 MB RAM thêm."
+    },
+    {
+      "id": "room-3",
+      "name": "Phòng #3",
+      "floor": "3F",
+      "status": "building",
+      "stack": [
+        "Đang thiết kế kiến trúc"
+      ],
+      "note": "Dự án tiếp theo — đội worker của Hermes đang thi công. Tiến độ 35%."
+    },
+    {
+      "id": "room-4",
+      "name": "Phòng #4",
+      "floor": "3F",
+      "status": "building",
+      "stack": [],
+      "note": "Mới đổ móng. Chưa ai biết sẽ là gì… Tiến độ 8%."
+    },
+    {
+      "id": "toeic",
+      "name": "ASTRA TOEIC 800",
+      "floor": "2F",
+      "status": "online",
+      "url": "/toeic/",
+      "stack": [],
+      "note": "Cùng luyện nghe và đọc tiếng Anh để chinh phục TOEIC 800!"
     },
     {
       "id": "study",
@@ -21,24 +53,26 @@
       "floor": "1F",
       "status": "online",
       "url": "/hsk",
-      "stack": ["React 18", "TypeScript", "Tailwind CSS", "TTS Audio", "SM-2 SRS"],
-      "note": "App học tiếng Trung HSK phong cách Thư Phòng giấy xuyến & đèn lồng."
+      "stack": [
+        "React 18",
+        "TypeScript",
+        "Tailwind CSS",
+        "TTS Audio",
+        "SM-2 SRS"
+      ],
+      "note": "Học tiếng Trung — mỗi lần ghé thăm là một chữ mới."
     },
     {
       "id": "hermes",
       "name": "Phòng Máy · Hermes",
       "floor": "B1",
       "status": "online",
-      "stack": ["Hermes Agent", "VPS Manager", "Worker Orchestrator"],
-      "note": "Trạm điều phối VPS và chỉ huy đội robot worker xây dự án mới."
-    },
-    {
-      "id": "room-3",
-      "name": "Phòng #3 (Đang thi công)",
-      "floor": "2F",
-      "status": "building",
-      "stack": ["Đang thiết kế kiến trúc"],
-      "note": "Dự án tiếp theo đang được đội worker của Hermes dựng khung."
+      "stack": [
+        "Hermes Agent",
+        "VPS Manager",
+        "Worker Orchestrator"
+      ],
+      "note": "Agent quản lý VPS và chỉ huy đội worker xây các dự án."
     }
   ],
   "workers": [
@@ -68,8 +102,20 @@
     }
   ],
   "changelog": [
-    { "date": "11/12", "tag": "B1", "text": "Mở cửa khu tham quan Phòng Máy · Hermes (Kính quan sát & Hòm thư có cánh)." },
-    { "date": "10/12", "tag": "1F", "text": "Nâng cấp Thư Phòng (/hsk): tủ thẻ gỗ, thân trúc, mèo ngủ, cuộn thư pháp." },
-    { "date": "10/12", "tag": "ALL", "text": "Khởi công Home Hub lên VPS bằng Docker & Nginx." }
+    {
+      "date": "11/12",
+      "tag": "B1",
+      "text": "Mở cửa khu tham quan Phòng Máy · Hermes (Kính quan sát & Hòm thư có cánh)."
+    },
+    {
+      "date": "10/12",
+      "tag": "1F",
+      "text": "Nâng cấp Thư Phòng (/hsk): tủ thẻ gỗ, thân trúc, mèo ngủ, cuộn thư pháp."
+    },
+    {
+      "date": "10/12",
+      "tag": "ALL",
+      "text": "Khởi công Home Hub lên VPS bằng Docker & Nginx."
+    }
   ]
 }

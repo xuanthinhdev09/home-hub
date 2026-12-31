@@ -42,3 +42,26 @@ test('Hermes validates input and uses NVIDIA NIM', async t => {
   assert.equal((await first).status, 502);
   assert.equal((await post(input)).status, 429);
 });
+
+test('directory matches the public snapshot and both chat languages', async t => {
+  const sandbox = {window:{}};
+  require('node:vm').runInNewContext(require('node:fs').readFileSync(__dirname + '/config.js','utf8'), sandbox);
+  assert.deepEqual(JSON.parse(JSON.stringify(sandbox.window.HOUSE_ROOMS)), require('./stats.json').rooms);
+  const {vi, en} = sandbox.window.HOUSE_CONFIG.i18n;
+  const layout = locale => locale.floors.flatMap(f => f.rooms.map(r => [f.level,r.id,r.type,r.progress,r.url]));
+  assert.deepEqual(layout(vi), layout(en));
+  const server = createChat(() => { throw Error('unexpected upstream call'); }, '', 0);
+  await new Promise(resolve => server.listen(0, '127.0.0.1', resolve));
+  t.after(() => server.close());
+  for (const [lang, message] of [['vi','Giới thiệu các tầng và phòng'], ['en','List all rooms']]) {
+    const res = await fetch('http://127.0.0.1:' + server.address().port + '/api/chat', {
+      method:'POST', headers:{'Content-Type':'application/json'}, body:JSON.stringify({lang,message})
+    });
+    assert.equal(res.status, 200);
+    const {reply} = await res.json();
+    assert.match(reply, lang === 'vi' ? /Tầng 3 — Phòng #3 đang xây dựng .*Phòng #4 đang xây dựng/ : /3F — Room #3 under construction .*Room #4 under construction/);
+    assert.match(reply, /(?:Tầng 2|2F) — ASTRA TOEIC 800 (?:đã hoàn thành|completed).*\/toeic\//);
+    assert.match(reply, /(?:Tầng 1|1F) — (?:Thư Phòng|Study).*(?:tiếng Trung|Chinese).*\/hsk/);
+    assert.match(reply, /B1 — (?:Phòng Máy|Server Room) · Hermes/);
+  }
+});

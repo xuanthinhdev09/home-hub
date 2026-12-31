@@ -10,6 +10,8 @@
   if (!C.i18n[lang]) lang = C.lang || 'vi';
   const L = () => C.i18n[lang];
   const ui = () => L().ui;
+  const listeners = [];
+  const emit = ev => listeners.forEach(fn => { try { fn(ev); } catch (e) { console.error(e); } });
 
   /* ---------- Ngày / đêm ---------- */
   const setNight = on => { document.body.classList.toggle('night', on); $('#toggleTime').textContent = on ? '☀️' : '🌙'; };
@@ -17,16 +19,23 @@
   setNight(hour < 6 || hour >= 18);
   $('#toggleTime').onclick = () => setNight(!document.body.classList.contains('night'));
 
-  const stars = $('.stars');
-  for (let i = 0; i < 140; i++) {
-    const s = document.createElement('span');
-    const z = Math.random() * 2 + 1;
-    s.className = 'star';
-    s.style.cssText = `left:${Math.random() * 100}%;top:${Math.random() * 65}%;width:${z}px;height:${z}px;animation-delay:-${Math.random() * 3}s;animation-duration:${2 + Math.random() * 3}s`;
-    stars.appendChild(s);
+  let starsBuilt = false;
+  function buildStars() {
+    if (starsBuilt) return;
+    starsBuilt = true;
+    const stars = $('.stars');
+    for (let i = 0; i < 140; i++) {
+      const s = document.createElement('span');
+      const z = Math.random() * 2 + 1;
+      s.className = 'star';
+      s.style.cssText = `left:${Math.random() * 100}%;top:${Math.random() * 65}%;width:${z}px;height:${z}px;animation-delay:-${Math.random() * 3}s;animation-duration:${2 + Math.random() * 3}s`;
+      stars.appendChild(s);
+    }
   }
+  const is3dMode = () => document.documentElement.classList.contains('three-boot') || document.body.classList.contains('three');
+  if (!is3dMode()) buildStars();
   setInterval(() => {
-    if (!document.body.classList.contains('night')) return;
+    if (is3dMode() || !document.body.classList.contains('night')) return;
     const s = document.createElement('div');
     s.className = 'shooting';
     s.style.left = 30 + Math.random() * 70 + 'vw';
@@ -75,6 +84,7 @@
     let h; do { h = pick(HANZI); } while (h === curHanzi);
     curHanzi = h;
     drawHanzi();
+    emit('hanzi');
   }
   setInterval(setHanzi, 10000);
 
@@ -94,7 +104,6 @@
     [[1, 6], [20, 99], [99, 120]]
   ];
   function logTick() {
-    if (!logEls.length) return;
     const tpls = ui().logTemplates;
     const i = Math.floor(Math.random() * tpls.length);
     let k = 0;
@@ -104,9 +113,10 @@
     });
     const d = new Date();
     const t = [d.getHours(), d.getMinutes(), d.getSeconds()].map(x => String(x).padStart(2, '0')).join(':');
+    const maxLines = logEls.length || 6;
     buf.push(`${t} ${line}`);
-    if (buf.length > logEls.length) buf.shift();
-    logEls.forEach((el, i) => el.textContent = buf[i] || '');
+    if (buf.length > maxLines) buf.shift();
+    logEls.forEach((el, idx) => el.textContent = buf[idx] || '');
   }
   setInterval(logTick, 1300);
 
@@ -123,24 +133,32 @@
     scene.style.transformOrigin = '0 0';
     scene.style.transform = `translate(${innerWidth / 2 - sr.left - s * cx}px, ${innerHeight / 2 - sr.top - s * cy}px) scale(${s})`;
     say(ui().sayWelcome);
+    setTimeout(() => go(url), 950);
+  }
+  // Chuyển trang kèm theme/lang; url trống → báo rồi gọi back()
+  function go(url, back = resetZoom) {
+    if (!url || url === '#') {
+      toast(ui().toastNoLink);
+      setTimeout(back, 1200);
+      return;
+    }
+    $('#fade').classList.add('on');
     setTimeout(() => {
-      if (!url || url === '#') {
-        toast(ui().toastNoLink);
-        setTimeout(resetZoom, 1200);
-        return;
-      }
-      $('#fade').classList.add('on');
-      setTimeout(() => {
-        let dest = url;
-        try {
-          const u = new URL(url, location.href);
-          u.searchParams.set('theme', document.body.classList.contains('night') ? 'night' : 'day');
-          u.searchParams.set('lang', lang);
-          dest = u.toString();
-        } catch {}
-        location.href = dest;
-      }, 450);
-    }, 950);
+      let dest = url;
+      try {
+        const u = new URL(url, location.href);
+        u.searchParams.set('theme', document.body.classList.contains('night') ? 'night' : 'day');
+        u.searchParams.set('lang', lang);
+        dest = u.toString();
+      } catch {}
+      location.href = dest;
+    }, 450);
+  }
+  function roomSay(r) {
+    if (r.type === 'server') say(ui().sayServerHover);
+    else if (r.type === 'toeic') say(r.desc);
+    else if (r.type === 'study') say(`${ui().sayStudyHoverPrefix}${curHanzi[0]} (${curHanzi[1]})${ui().sayStudyHoverSuffix}${hanziMeaning(curHanzi)}”.`);
+    else say(`${r.title}${ui().sayConstructionHoverPrefix}${r.progress || 0}${ui().sayConstructionHoverSuffix}`);
   }
   function resetZoom() { scene.style.transform = ''; $('#fade').classList.remove('on'); }
   addEventListener('pageshow', e => { if (e.persisted) resetZoom(); });
@@ -153,10 +171,7 @@
         if (lastHover === el) return;
         lastHover = el;
         scheduleIdle();
-        if (r.type === 'server') say(ui().sayServerHover);
-        else if (r.type === 'toeic') say(r.desc);
-        else if (r.type === 'study') say(`${ui().sayStudyHoverPrefix}${curHanzi[0]} (${curHanzi[1]})${ui().sayStudyHoverSuffix}${hanziMeaning(curHanzi)}”.`);
-        else say(`${r.title}${ui().sayConstructionHoverPrefix}${r.progress || 0}${ui().sayConstructionHoverSuffix}`);
+        roomSay(r);
       });
       const activate = (e) => {
         if (e && (e.ctrlKey || e.metaKey || e.shiftKey || e.button === 1)) return;
@@ -334,7 +349,9 @@
       tl.title = ui().langSwitchTitle;
       tl.setAttribute('aria-label', ui().langSwitchAria);
     }
-    buildHouse();
+    if (!is3dMode()) buildHouse();
+    else if (!buf.length) { for (let i = 0; i < 6; i++) logTick(); }
+    emit('lang');
   }
 
   function setLang(l) {
@@ -367,6 +384,16 @@
     }
     setTimeout(() => document.body.classList.remove('party'), 6000);
   }
+
+  /* ---------- API cho house3d.js ---------- */
+  window.HomeHub = {
+    get lang() { return lang; },
+    L, ui, say, toast, pick, go, roomSay, scheduleIdle,
+    hanzi: () => [curHanzi[0], curHanzi[1], hanziMeaning(curHanzi)],
+    logs: () => buf.slice(),
+    ensure2d: () => { buildStars(); buildHouse(); },
+    on: fn => listeners.push(fn)
+  };
 
   /* ---------- Khởi động ---------- */
   applyTexts();

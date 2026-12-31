@@ -21,8 +21,35 @@
   <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🏠</text></svg>">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@400;600;800&family=Ma+Shan+Zheng&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="style.css?v=7">
+  <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
+  <script type="importmap">
+  {
+    "imports": {
+      "three": "https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js",
+      "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/"
+    }
+  }
+  </script>
+  <link rel="modulepreload" href="https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js">
+  <link rel="modulepreload" href="https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/controls/OrbitControls.js">
+  <link rel="modulepreload" href="https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/environments/RoomEnvironment.js">
+  <link rel="modulepreload" href="https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/objects/Sky.js">
+  <link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@400;600;800&family=Ma+Shan+Zheng&display=swap" rel="stylesheet" media="print" onload="this.media='all'">
+  <noscript><link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@400;600;800&family=Ma+Shan+Zheng&display=swap" rel="stylesheet"></noscript>
+  <link rel="stylesheet" href="style.css?v=10">
+  <script>
+  (() => {
+    if (new URLSearchParams(location.search).get('view') === '2d') return;
+    try {
+      const c = document.createElement('canvas');
+      if (c.getContext('webgl2') || c.getContext('webgl')) {
+        const h = new Date().getHours();
+        document.documentElement.classList.add('three-boot');
+        if (h < 6 || h >= 18) document.documentElement.classList.add('three-boot-night');
+      }
+    } catch {}
+  })();
+  </script>
   <script type="application/ld+json">
   {
     "@context": "https://schema.org",
@@ -48,6 +75,7 @@
   </style>
 </head>
 <body>
+  <div id="loader3d" aria-hidden="true"><div class="loader-ring"></div></div>
   <div id="sky" aria-hidden="true">
     <div class="stars"></div>
     <div class="sun"></div>
@@ -76,10 +104,6 @@
 
   <button id="toggleLang" title="Đổi ngôn ngữ" aria-label="Đổi ngôn ngữ">VI</button>
   <button id="toggleTime" title="Đổi ngày / đêm" aria-label="Đổi ngày đêm">🌙</button>
-  <button id=modelMgmtBtn class=btn btn-secondary title=Quản lý model style=margin-left: 8px;>
-    <span aria-hidden=true>🤖</span>
-    <span>Model</span>
-  </button>
 
   <button type="button" id="bubble">
     <span class="avatar" id="avatar" aria-hidden="true"></span>
@@ -103,9 +127,9 @@
   <div id="toast" role="status"></div>
   <div id="fade"></div>
 
-  <script src="config.js?v=5"></script>
+  <script src="config.js?v=6"></script>
   <script src="art.js"></script>
-  <script src="main.js?v=8"></script>
-  <script src="models.js"></script>
+  <script src="main.js?v=10"></script>
+  <script src="house3d.js?v=9"></script>
 </body>
 </html>

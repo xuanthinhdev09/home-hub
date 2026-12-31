@@ -281,3 +281,32 @@ body.party .led { animation-duration: .2s !important; }
   90% { opacity: 1; transform: scaleX(-1); }
   95% { opacity: 0; transform: scaleX(-1); }
 }
+
+
+/* ===== Chế độ 3D (house3d.js) ===== */
+html.three-boot body { overflow: hidden; background: #bfd6e6; }
+html.three-boot.three-boot-night body { background: #0b1424; }
+html.three-boot #sky, html.three-boot #scene, html.three-boot .hud { display: none; }
+html.three-boot #world { position: fixed; inset: 0; min-height: 0; padding: 0; z-index: 2; pointer-events: none; }
+#loader3d { display: none; position: fixed; inset: 0; z-index: 10; place-items: center; pointer-events: none; transition: opacity .5s ease; }
+html.three-boot #loader3d { display: grid; opacity: 1; }
+body.three #loader3d { display: grid; opacity: 0; }
+.loader-ring { width: 38px; height: 38px; border-radius: 50%; border: 3px solid rgba(255, 255, 255, .28); border-top-color: rgba(15, 35, 61, .75); animation: spin3d .85s linear infinite; }
+html.three-boot-night .loader-ring { border-color: rgba(255, 255, 255, .15); border-top-color: rgba(226, 232, 240, .85); }
+@keyframes spin3d { to { transform: rotate(360deg); } }
+
+#stage3d { position: fixed; inset: 0; z-index: 0; opacity: 0; transition: opacity .8s ease; background: #bfd6e6; }
+body.night #stage3d { background: #0b1424; }
+#stage3d canvas { display: block; width: 100%; height: 100%; touch-action: none; outline: none; }
+body.three #stage3d { opacity: 1; }
+body.three { overflow: hidden; }
+body.three #sky, body.three #scene, body.three .hud { display: none; }
+body.three #world { position: fixed; inset: 0; min-height: 0; padding: 0; z-index: 2; pointer-events: none; }
+
+#hint3d { position: fixed; left: 50%; bottom: 22px; z-index: 15; transform: translateX(-50%); padding: 7px 16px; border-radius: 999px; background: rgba(12, 18, 30, .6); backdrop-filter: blur(8px); color: #f1f5f9; font: 600 13px 'Baloo 2', system-ui, sans-serif; white-space: nowrap; pointer-events: none; transition: opacity .8s, transform .8s; display: none; }
+body.three #hint3d { display: block; }
+#hint3d.gone { opacity: 0; transform: translate(-50%, 10px); }
+
+@media (max-width: 760px) {
+  #hint3d { bottom: 108px; font-size: 12px; }
+}

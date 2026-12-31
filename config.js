@@ -67,6 +67,8 @@ window.HOUSE_CONFIG = {
         cta: "Vào phòng →",
         backHome: "Về nhà",
         statusOnline: "ONLINE",
+        signConstruction: "ĐANG THI CÔNG",
+        hint3d: "Kéo để xoay · Cuộn để phóng to · Bấm vào phòng để vào",
         toastUnderConstruction: [
           "🚧 Khu vực đang thi công — đội robot vẫy chào bạn!",
           "🔨 Phòng này chưa xong, quay lại sau nhé!",
@@ -153,6 +155,8 @@ window.HOUSE_CONFIG = {
         cta: "Enter room →",
         backHome: "Back home",
         statusOnline: "ONLINE",
+        signConstruction: "UNDER CONSTRUCTION",
+        hint3d: "Drag to orbit · Scroll to zoom · Click a room to enter",
         toastUnderConstruction: [
           "🚧 Under construction — the robot crew waves hello!",
           "🔨 This room isn't ready yet, come back later!",
